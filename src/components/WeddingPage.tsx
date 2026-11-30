@@ -16,12 +16,12 @@ import type { InvitationRecord } from "@/lib/db";
 const HERO_SLIDES = [
   {
     src: "/images/landscapes/HAJJ8254(1) copy.jpg",
-    alt: "Kim Anh & Tiến Đạt giữa khu rừng xanh",
+    alt: "Đỗ Thành Đạt & Thành Đạt giữa khu rừng xanh",
     objectPosition: "center 35%",
   },
   {
     src: "/images/landscapes/HAJJ8179(1) copy.jpg",
-    alt: "Kim Anh tựa vai Tiến Đạt dưới nắng",
+    alt: "Đỗ Thành Đạt & Thành Đạt dưới nắng",
     objectPosition: "center 28%",
   },
 ];
@@ -29,17 +29,17 @@ const HERO_SLIDES = [
 const GALLERY_PORTRAITS = [
   {
     src: "/images/portraits/HAJJ9224 copy.jpg",
-    alt: "Kim Anh & Tiến Đạt dưới khăn voan ren",
+    alt: "Đỗ Thành Đạt & Thành Đạt dưới khăn voan ren",
     caption: "Under the veil",
   },
   {
     src: "/images/portraits/HAJJ8884 copy.jpg",
-    alt: "Kim Anh & Tiến Đạt nắm tay dạo bước",
+    alt: "Đỗ Thành Đạt & Thành Đạt nắm tay dạo bước",
     caption: "Hand in hand",
   },
   {
     src: "/images/portraits/HAJJ9156(1) copy.jpg",
-    alt: "Khoảnh khắc nhẫn cưới của Kim Anh & Tiến Đạt",
+    alt: "Khoảnh khắc nhẫn cưới của Đỗ Thành Đạt & Thành Đạt",
     caption: "Forever begins",
   },
 ];
@@ -47,12 +47,12 @@ const GALLERY_PORTRAITS = [
 const GALLERY_LANDSCAPES = [
   {
     src: "/images/landscapes/HAJJ8254(1) copy.jpg",
-    alt: "Kim Anh & Tiến Đạt giữa khu rừng xanh",
+    alt: "Đỗ Thành Đạt & Thành Đạt giữa khu rừng xanh",
     caption: "Into the woods",
   },
   {
     src: "/images/landscapes/HAJJ8179(1) copy.jpg",
-    alt: "Kim Anh tựa vai Tiến Đạt dưới nắng",
+    alt: "Đỗ Thành Đạt & Thành Đạt dưới nắng",
     caption: "Golden hour",
   },
 ];
@@ -186,14 +186,14 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
             className="relative z-10 pt-10 sm:pt-12 px-6 flex flex-col items-center text-[#F3EFE4]"
           >
             <div className="relative flex items-center justify-center">
-              <span className="font-serif-display text-2xl sm:text-4xl tracking-[0.06em] font-normal pr-2">
-                Kim Anh
+              <span className="font-serif-display text-xl sm:text-3xl md:text-4xl tracking-[0.06em] font-normal pr-2">
+                Đỗ Thành Đạt
               </span>
-              <span className="font-serif-display italic text-4xl sm:text-5xl text-[#F3EFE4]/55 -mx-1 select-none leading-none">
+              <span className="font-serif-display italic text-3xl sm:text-5xl text-[#F3EFE4]/55 -mx-1 select-none leading-none">
                 &amp;
               </span>
-              <span className="font-serif-display text-2xl sm:text-4xl tracking-[0.06em] font-normal pl-2">
-                Tiến Đạt
+              <span className="font-serif-display text-xl sm:text-3xl md:text-4xl tracking-[0.06em] font-normal pl-2">
+                Thành Đạt
               </span>
             </div>
 
@@ -387,7 +387,7 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
       {/* MINIMAL VINTAGE FOOTER */}
       <footer className="border-t border-[#F3EFE4]/12 py-14 sm:py-16 px-6 text-center bg-[#1F2116]">
         <p className="font-script text-4xl sm:text-5xl font-normal text-[#F3EFE4]/90">
-          Kim Anh &amp; Tiến Đạt
+          Đỗ Thành Đạt &amp; Thành Đạt
         </p>
         <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-[#F3EFE4]/55">
           24 · 12 · 2026 — Vĩnh Phúc, Việt Nam

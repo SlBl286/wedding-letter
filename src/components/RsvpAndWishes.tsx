@@ -90,7 +90,7 @@ export function RsvpAndWishes({
             Gửi lời nhắn
           </h2>
           <p className="mt-3 font-serif-display italic text-base sm:text-lg text-[#F3EFE4]/70">
-            Lưu lại những lời chúc tốt đẹp dành cho Kim Anh &amp; Tiến Đạt
+            Lưu lại những lời chúc tốt đẹp dành cho Đỗ Thành Đạt &amp; Thành Đạt
           </p>
         </motion.div>
 

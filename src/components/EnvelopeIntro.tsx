@@ -289,7 +289,7 @@ export function EnvelopeIntro({
                 </motion.div>
               )}
 
-              {/* STAGE 3: Couple Photo + Names (Kim Anh & Tiến Đạt) */}
+              {/* STAGE 3: Couple Photo + Names (Đỗ Thành Đạt & Thành Đạt) */}
               {stage === "couple-photo" && (
                 <motion.div
                   key="stage-couple-photo"
@@ -301,7 +301,7 @@ export function EnvelopeIntro({
                 >
                   <motion.img
                     src="/images/landscapes/HAJJ8254(1) copy.jpg"
-                    alt="Kim Anh & Tiến Đạt"
+                    alt="Đỗ Thành Đạt & Thành Đạt"
                     initial={{ scale: 1.06 }}
                     animate={{ scale: 1 }}
                     transition={{ duration: 3.0, ease: EASE_LUXURY }}
@@ -343,7 +343,7 @@ export function EnvelopeIntro({
                       }}
                       className="font-script text-5xl sm:text-6xl md:text-7xl leading-[0.95] text-[#F3EFE4] drop-shadow-[0_4px_20px_rgba(12,14,9,0.6)]"
                     >
-                      Kim Anh
+                      Đỗ Thành Đạt
                     </motion.span>
 
                     <motion.span
@@ -385,7 +385,7 @@ export function EnvelopeIntro({
                       }}
                       className="font-script text-5xl sm:text-6xl md:text-7xl leading-[0.95] text-[#F3EFE4] drop-shadow-[0_4px_20px_rgba(12,14,9,0.6)]"
                     >
-                      Tiến Đạt
+                      Thành Đạt
                     </motion.span>
                   </div>
                 </motion.div>
@@ -581,10 +581,10 @@ export function EnvelopeIntro({
                       >
                         <div className="relative flex items-center justify-center font-script text-[#F3EFE4] drop-shadow-[0_4px_20px_rgba(12,14,9,0.65)]">
                           <span className="text-[4.25rem] sm:text-[5.25rem] md:text-[6rem] leading-none -translate-x-2 -translate-y-3">
-                            K
+                            Đ
                           </span>
                           <span className="text-[4.25rem] sm:text-[5.25rem] md:text-[6rem] leading-none translate-x-2 translate-y-4">
-                            Đ
+                            T
                           </span>
                         </div>
                       </motion.div>

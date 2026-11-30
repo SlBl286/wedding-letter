@@ -90,7 +90,7 @@ export function getDb(): SqliteDatabase {
     );
     insertWish.run(
       "Minh Thư",
-      "Chúc Kim Anh và Tiến Đạt trăm năm hạnh phúc, luôn bình yên và rạng rỡ bên nhau."
+      "Chúc Đỗ Thành Đạt và Thành Đạt trăm năm hạnh phúc, luôn bình yên và rạng rỡ bên nhau."
     );
     insertWish.run(
       "Hoàng Nam",

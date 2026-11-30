@@ -25,8 +25,8 @@ const pinyon = Pinyon_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Kim Anh & Tiến Đạt — Wedding Invitation",
-  description: "Thiệp mời lễ thành hôn của Kim Anh và Tiến Đạt.",
+  title: "Đỗ Thành Đạt & Thành Đạt — Wedding Invitation",
+  description: "Thiệp mời lễ thành hôn của Đỗ Thành Đạt và Thành Đạt.",
 };
 
 export default function RootLayout({
