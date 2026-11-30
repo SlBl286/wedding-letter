@@ -80,24 +80,6 @@ export function getDb(): SqliteDatabase {
     db.exec("ALTER TABLE rsvps ADD COLUMN invitation_code TEXT DEFAULT ''");
   }
 
-  const countRow = db
-    .prepare("SELECT COUNT(*) as count FROM wishes")
-    .get() as { count: number };
-
-  if (countRow.count === 0) {
-    const insertWish = db.prepare(
-      "INSERT INTO wishes (name, message) VALUES (?, ?)"
-    );
-    insertWish.run(
-      "Minh Thư",
-      "Chúc Đỗ Thành Đạt và Thành Đạt trăm năm hạnh phúc, luôn bình yên và rạng rỡ bên nhau."
-    );
-    insertWish.run(
-      "Hoàng Nam",
-      "Happy Wedding! Chúc hai bạn có một khởi đầu thật đẹp và trọn vẹn."
-    );
-  }
-
   if (process.env.NODE_ENV !== "production") {
     globalForDb.__weddingDb = db;
   }

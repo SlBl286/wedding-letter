@@ -172,7 +172,7 @@ export default function AdminPage() {
               Quản lý thiệp mời
             </h1>
             <p className="mt-1.5 text-[11px] uppercase tracking-[0.24em] text-[#696D66]">
-              Đỗ Thành Đạt &amp; Thành Đạt
+              Kim Anh &amp; Thành Đạt
             </p>
           </div>
 
