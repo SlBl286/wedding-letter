@@ -278,7 +278,7 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
                     className="rounded-sm border border-[#4C1720]/20 bg-[#FAF6EC] p-1 pb-2 shadow-xl"
                   >
                     <img
-                      src="/images/song-hy-cats.jpg"
+                      src="/images/song-hy-cats.gif"
                       alt="Mèo Song Hỷ"
                       className="h-24 w-20 sm:h-28 sm:w-24 object-cover"
                     />
@@ -484,7 +484,7 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
                   className="rounded-sm border border-[#4C1720]/20 bg-[#FAF6EC] p-1.5 shadow-[0_14px_28px_rgba(50,12,18,0.2)]"
                 >
                   <img
-                    src="/images/song-hy-cats.jpg"
+                    src="/images/song-hy-cats.gif"
                     alt="Mèo Song Hỷ"
                     className="h-28 w-24 sm:h-32 sm:w-28 object-cover"
                   />
