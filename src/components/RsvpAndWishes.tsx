@@ -72,7 +72,7 @@ export function RsvpAndWishes({
   return (
     <section
       id="wishes"
-      className="relative py-24 sm:py-32 px-6 bg-[#242619] border-t border-[#F3EFE4]/12"
+      className="relative py-24 sm:py-32 px-6 bg-[#320E14] border-t border-[#F5EFE4]/12"
     >
       <div className="max-w-2xl mx-auto">
         {/* Section Heading */}
@@ -83,13 +83,13 @@ export function RsvpAndWishes({
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12 sm:mb-14"
         >
-          <p className="text-[11px] uppercase tracking-[0.34em] text-[#F3EFE4]/55 mb-3">
-            Guestbook
+          <p className="text-[11px] uppercase tracking-[0.34em] text-[#F5EFE4]/60 mb-3">
+            Sổ Lưu Bút
           </p>
-          <h2 className="font-serif-display text-4xl sm:text-5xl font-normal text-[#F3EFE4]">
+          <h2 className="font-serif-display text-4xl sm:text-5xl font-normal text-[#F5EFE4]">
             Gửi lời nhắn
           </h2>
-          <p className="mt-3 font-serif-display italic text-base sm:text-lg text-[#F3EFE4]/70">
+          <p className="mt-3 font-serif-display italic text-base sm:text-lg text-[#F5EFE4]/75">
             Lưu lại những lời chúc tốt đẹp dành cho Kim Anh &amp; Thành Đạt
           </p>
         </motion.div>
@@ -100,13 +100,13 @@ export function RsvpAndWishes({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative border border-[#F3EFE4]/16 bg-[#2D3020]/70 p-7 sm:p-11"
+          className="relative border border-[#F5EFE4]/18 bg-[#44161D]/75 p-7 sm:p-11"
         >
-          <div className="pointer-events-none absolute inset-2.5 border border-[#F3EFE4]/8" />
+          <div className="pointer-events-none absolute inset-2.5 border border-[#F5EFE4]/10" />
 
           <form onSubmit={handleWishSubmit} className="relative z-10 space-y-6">
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.24em] text-[#F3EFE4]/60 mb-2">
+              <label className="block text-[11px] uppercase tracking-[0.24em] text-[#F5EFE4]/65 mb-2">
                 Tên của bạn
               </label>
               <input
@@ -115,12 +115,12 @@ export function RsvpAndWishes({
                 value={wishName}
                 onChange={(e) => setWishName(e.target.value)}
                 placeholder="Tên hoặc biệt danh"
-                className="w-full border-b border-[#F3EFE4]/22 bg-transparent py-3 text-base text-[#FAF8F2] placeholder:text-[#F3EFE4]/35 focus:border-[#F3EFE4]/70 focus:outline-none transition-colors"
+                className="w-full border-b border-[#F5EFE4]/25 bg-transparent py-3 text-base text-[#FAF6EC] placeholder:text-[#F5EFE4]/35 focus:border-[#F5EFE4]/75 focus:outline-none transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.24em] text-[#F3EFE4]/60 mb-2">
+              <label className="block text-[11px] uppercase tracking-[0.24em] text-[#F5EFE4]/65 mb-2">
                 Lời chúc
               </label>
               <textarea
@@ -129,22 +129,22 @@ export function RsvpAndWishes({
                 value={wishMessage}
                 onChange={(e) => setWishMessage(e.target.value)}
                 placeholder="Gửi vài lời chúc tốt đẹp đến cô dâu & chú rể..."
-                className="w-full border-b border-[#F3EFE4]/22 bg-transparent py-3 text-sm text-[#FAF8F2] placeholder:text-[#F3EFE4]/35 focus:border-[#F3EFE4]/70 focus:outline-none transition-colors resize-none"
+                className="w-full border-b border-[#F5EFE4]/25 bg-transparent py-3 text-sm text-[#FAF6EC] placeholder:text-[#F5EFE4]/35 focus:border-[#F5EFE4]/75 focus:outline-none transition-colors resize-none"
               />
             </div>
 
             {wishError && (
-              <p className="text-xs text-[#E5989B]">{wishError}</p>
+              <p className="text-xs text-[#F4B4B8]">{wishError}</p>
             )}
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <span className="text-xs text-[#C7D3B4]">
+              <span className="text-xs text-[#F5EFE4]/80">
                 {wishSuccess ? "Đã lưu lời chúc của bạn." : ""}
               </span>
               <button
                 type="submit"
                 disabled={wishSubmitting}
-                className="inline-flex items-center justify-center gap-2.5 border border-[#F3EFE4]/35 bg-[#F3EFE4] px-8 py-3.5 text-[11px] uppercase tracking-[0.25em] text-[#232519] font-medium transition-all hover:bg-[#FAF8F2] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 border border-[#F5EFE4]/35 bg-[#F5EFE4] px-8 py-3.5 text-[11px] uppercase tracking-[0.25em] text-[#3B1218] font-medium transition-all hover:bg-[#FAF6EC] disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-3.5 w-3.5" />
                 {wishSubmitting ? "Đang gửi..." : "Gửi lời chúc"}
@@ -155,7 +155,7 @@ export function RsvpAndWishes({
 
         {/* Wishes Wall */}
         {wishes.length > 0 && (
-          <div className="mt-14 divide-y divide-[#F3EFE4]/12 border-t border-[#F3EFE4]/12">
+          <div className="mt-14 divide-y divide-[#F5EFE4]/14 border-t border-[#F5EFE4]/14">
             {wishes.map((wish) => (
               <motion.div
                 key={wish.id}
@@ -164,10 +164,10 @@ export function RsvpAndWishes({
                 transition={{ duration: 0.4 }}
                 className="py-6"
               >
-                <p className="font-serif-display text-lg sm:text-xl italic text-[#F3EFE4]/90 leading-relaxed">
+                <p className="font-serif-display text-lg sm:text-xl italic text-[#F5EFE4]/92 leading-relaxed">
                   “{wish.message}”
                 </p>
-                <p className="mt-2.5 text-[11px] uppercase tracking-[0.24em] text-[#F3EFE4]/55">
+                <p className="mt-2.5 text-[11px] uppercase tracking-[0.24em] text-[#F5EFE4]/60">
                   — {wish.name}
                 </p>
               </motion.div>
