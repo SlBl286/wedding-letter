@@ -86,3 +86,28 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(27, 52, 36, 0.45);
 }
+
+@keyframes sakura-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--drift, 32px), 50vh, 0) rotate(180deg);
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 32px) * -0.6), 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-sakura-petal {
+  animation: sakura-fall var(--dur, 9s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}

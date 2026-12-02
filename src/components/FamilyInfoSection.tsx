@@ -1,61 +1,100 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, Home, MapPin } from "lucide-react";
 
 const EASE_LUXURY: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-interface FamilyCardData {
+interface CeremonyCardData {
+  ceremonyTitle: string;
   sideLabel: string;
-  father: string;
-  mother: string;
-  roleLabel: string;
-  childTitle: string;
+  parents: string;
+  childRole: string;
   childName: string;
+  dayOfWeek: string;
+  monthLabel: string;
+  dayNumber: string;
+  yearLabel: string;
+  lunarDate: string;
+  venueTitle: string;
   address: string;
-  mealTitle: string;
-  mealDate: string;
-  mealLunar: string;
-  mealLocation: string;
+  mapUrl?: string;
 }
 
-const FAMILIES: FamilyCardData[] = [
+const CEREMONIES: CeremonyCardData[] = [
   {
-    sideLabel: "Nhà Trai",
-    father: "Ông Đỗ Văn Tuấn",
-    mother: "Bà Nguyễn Thị Loan",
-    roleLabel: "Trưởng nam",
-    childTitle: "Chú rể",
-    childName: "Đỗ Thành Đạt",
-    address: "Số 4, ngõ 10 đường Nguyễn Khoan, Yên Lạc, Vĩnh Phúc",
-    mealTitle: "Bữa cơm thân mật",
-    mealDate: "Ngày 24 · 12 · 2026 (Dương lịch)",
-    mealLunar: "Tức ngày 16 · 11 năm Bính Ngọ",
-    mealLocation: "Tổ chức tại Tư gia nhà trai",
-  },
-  {
+    ceremonyTitle: "Lễ Vu Quy",
     sideLabel: "Nhà Gái",
-    father: "Ông Hoàng Kim Ngọc",
-    mother: "Bà Lê Thị Lan",
-    roleLabel: "Trưởng nữ",
-    childTitle: "Cô dâu",
+    parents: "Ông Hoàng Kim Ngọc · Bà Lê Thị Lan",
+    childRole: "Trưởng nữ",
     childName: "Hoàng Lê Kim Anh",
+    dayOfWeek: "Thứ Năm",
+    monthLabel: "Tháng 12",
+    dayNumber: "24",
+    yearLabel: "Năm 2026",
+    lunarDate: "Tức ngày 16 tháng 11 năm Bính Ngọ",
+    venueTitle: "Tại Tư Gia Nhà Gái",
     address:
       "12A Triệu Thị Khoan Hoà, khu dân cư Tỉnh Uỷ, Đồng Tâm, Vĩnh Yên, Phú Thọ",
-    mealTitle: "Bữa cơm thân mật",
-    mealDate: "Ngày 24 · 12 · 2026 (Dương lịch)",
-    mealLunar: "Tức ngày 16 · 11 năm Bính Ngọ",
-    mealLocation: "Tổ chức tại Tư gia nhà gái",
+    mapUrl: "https://maps.app.goo.gl/c9KAVsi6LW4ibTKf8",
+  },
+  {
+    ceremonyTitle: "Lễ Thành Hôn",
+    sideLabel: "Nhà Trai",
+    parents: "Ông Đỗ Văn Tuấn · Bà Nguyễn Thị Loan",
+    childRole: "Trưởng nam",
+    childName: "Đỗ Thành Đạt",
+    dayOfWeek: "Thứ Năm",
+    monthLabel: "Tháng 12",
+    dayNumber: "24",
+    yearLabel: "Năm 2026",
+    lunarDate: "Tức ngày 16 tháng 11 năm Bính Ngọ",
+    venueTitle: "Tại Tư Gia Nhà Trai",
+    address: "Số 4, ngõ 10 đường Nguyễn Khoan, Yên Lạc, Vĩnh Phúc",
+    mapUrl: "https://maps.app.goo.gl/CE2bYkmfM459zscc8",
   },
 ];
+
+function HeartMapPinIcon() {
+  return (
+    <svg
+      viewBox="0 0 36 44"
+      fill="none"
+      aria-hidden="true"
+      className="mx-auto h-9 w-8 text-[#F5EFE4]/80"
+    >
+      <path
+        d="M18 2C9.716 2 3 8.716 3 17C3 27.5 18 41 18 41C18 41 33 27.5 33 17C33 8.716 26.284 2 18 2Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18 23.2C18 23.2 12 19.3 12 15.1C12 13.1 13.5 11.7 15.2 11.7C16.4 11.7 17.4 12.4 18 13.3C18.6 12.4 19.6 11.7 20.8 11.7C22.5 11.7 24 13.1 24 15.1C24 19.3 18 23.2 18 23.2Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <ellipse
+        cx="18"
+        cy="41.5"
+        rx="7.5"
+        ry="1.6"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeOpacity="0.65"
+      />
+    </svg>
+  );
+}
 
 export function FamilyInfoSection() {
   return (
     <section
       id="family-info"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#320E14] border-y border-[#F5EFE4]/12"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#2C0A0F]/45 border-y border-[#F5EFE4]/12"
     >
       <div className="max-w-4xl mx-auto">
+        {/* Top Editorial Invitation Header (matching reference layout) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -63,21 +102,42 @@ export function FamilyInfoSection() {
           transition={{ duration: 0.75, ease: EASE_LUXURY }}
           className="text-center mb-12 sm:mb-14"
         >
-          <p className="text-[11px] uppercase tracking-[0.34em] text-[#F5EFE4]/60 mb-2">
-            Trân trọng báo tin
+          <p className="font-serif-display text-sm sm:text-base uppercase tracking-[0.26em] text-[#F5EFE4]/90">
+            Trân Trọng Kính Mời
           </p>
-          <h2 className="font-serif-display text-4xl sm:text-5xl font-normal text-[#F5EFE4]">
-            Hai Bên Gia Đình
-          </h2>
-          <p className="mt-3 font-serif-display italic text-base sm:text-lg text-[#F5EFE4]/75">
-            Cùng chung vui trong ngày trọng đại của hai con chúng tôi
+
+          <div className="mx-auto my-3.5 w-36 border-t border-dotted border-[#F5EFE4]/35" />
+
+          <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE4]/75 leading-relaxed">
+            Tham dự bữa cơm thân mật cùng
+            <br />
+            gia đình chúng tôi
           </p>
+
+          {/* Couple Names with subtle watermark & */}
+          <div className="relative my-6 sm:my-7 flex flex-col items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute font-script text-[6.5rem] sm:text-[7.5rem] leading-none text-[#F5EFE4]/[0.08] select-none"
+            >
+              &amp;
+            </span>
+            <p className="relative font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.16em] text-[#FAF6EC]">
+              Kim Anh
+            </p>
+            <p className="relative mt-2 font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.16em] text-[#FAF6EC]">
+              Thành Đạt
+            </p>
+          </div>
+
+          <div className="mx-auto h-10 w-px bg-[#F5EFE4]/30" />
         </motion.div>
 
+        {/* Two Ceremonies: Lễ Vu Quy & Lễ Thành Hôn */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {FAMILIES.map((family, index) => (
+          {CEREMONIES.map((ceremony, index) => (
             <motion.div
-              key={family.sideLabel}
+              key={ceremony.ceremonyTitle}
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -86,61 +146,87 @@ export function FamilyInfoSection() {
                 delay: index * 0.08,
                 ease: EASE_LUXURY,
               }}
-              className="relative border border-[#F5EFE4]/18 bg-[#44161D]/75 p-7 sm:p-9 flex flex-col justify-between"
+              className="relative border border-[#F5EFE4]/18 bg-[#44161D]/75 px-6 py-9 sm:px-8 sm:py-10 text-center flex flex-col justify-between"
             >
               <div className="pointer-events-none absolute inset-2.5 border border-[#F5EFE4]/10" />
 
-              <div className="relative z-10 text-center">
-                <p className="text-[11px] uppercase tracking-[0.3em] text-[#F5EFE4]/65">
-                  {family.sideLabel}
+              <div className="relative z-10">
+                {/* Family & Child Info */}
+                <p className="text-[10px] uppercase tracking-[0.28em] text-[#F5EFE4]/60">
+                  {ceremony.sideLabel}
                 </p>
-
-                <div className="mt-4 space-y-1 font-serif-display text-lg sm:text-xl text-[#FAF6EC]">
-                  <p>{family.father}</p>
-                  <p>{family.mother}</p>
-                </div>
-
-                <div className="my-5 flex items-center justify-center gap-3">
-                  <span className="h-px w-10 bg-[#F5EFE4]/20" />
-                  <span className="text-[10px] uppercase tracking-[0.26em] text-[#F5EFE4]/55">
-                    {family.roleLabel}
+                <p className="mt-1.5 font-serif-display text-sm sm:text-base text-[#F5EFE4]/90">
+                  {ceremony.parents}
+                </p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#F5EFE4]/65">
+                  {ceremony.childRole} ·{" "}
+                  <span className="text-[#FAF6EC] font-medium">
+                    {ceremony.childName}
                   </span>
-                  <span className="h-px w-10 bg-[#F5EFE4]/20" />
+                </p>
+
+                <div className="mx-auto my-5 h-6 w-px bg-[#F5EFE4]/25" />
+
+                {/* Ceremony Title */}
+                <h3 className="font-serif-display text-2xl sm:text-3xl uppercase tracking-[0.14em] text-[#FAF6EC]">
+                  {ceremony.ceremonyTitle}
+                </h3>
+
+                {/* Day of Week */}
+                <p className="mt-2.5 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#F5EFE4]/75">
+                  {ceremony.dayOfWeek}
+                </p>
+
+                {/* 3-Column Date Block: THÁNG 12 | 24 | NĂM 2026 */}
+                <div className="mt-4 grid grid-cols-3 items-center max-w-[300px] mx-auto">
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#F5EFE4]/85">
+                    {ceremony.monthLabel}
+                  </span>
+                  <span className="border-x border-[#F5EFE4]/30 py-0.5 font-serif-display text-4xl sm:text-[2.75rem] font-semibold leading-none text-[#F7DFB8] tabular-nums">
+                    {ceremony.dayNumber}
+                  </span>
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#F5EFE4]/85">
+                    {ceremony.yearLabel}
+                  </span>
                 </div>
 
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[#F5EFE4]/65">
-                  {family.childTitle}
+                {/* Lunar Date */}
+                <p className="mt-4 font-serif-display italic text-xs sm:text-sm text-[#F5EFE4]/75">
+                  {ceremony.lunarDate}
                 </p>
-                <p className="mt-1.5 font-script text-4xl sm:text-[2.6rem] leading-tight text-[#FAF6EC]">
-                  {family.childName}
+
+                {/* Venue Title with top hairline */}
+                <div className="mx-auto mt-5 pt-4 border-t border-[#F5EFE4]/20 max-w-[240px]">
+                  <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#FAF6EC]">
+                    {ceremony.venueTitle}
+                  </p>
+                </div>
+
+                {/* Full Address */}
+                <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#F5EFE4]/80 min-h-[2.6rem]">
+                  {ceremony.address}
                 </p>
               </div>
 
-              <div className="relative z-10 mt-7 pt-6 border-t border-[#F5EFE4]/14 space-y-3.5 text-xs sm:text-sm text-[#F5EFE4]/82">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 shrink-0 mt-0.5 text-[#F5EFE4]/60" />
-                  <p className="leading-relaxed">{family.address}</p>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <Calendar className="h-4 w-4 shrink-0 mt-0.5 text-[#F5EFE4]/60" />
-                  <div>
-                    <p className="font-medium text-[#FAF6EC]">
-                      {family.mealTitle}
-                    </p>
-                    <p className="mt-0.5 text-[#F5EFE4]/80">
-                      {family.mealDate}
-                    </p>
-                    <p className="text-xs italic text-[#F5EFE4]/65">
-                      {family.mealLunar}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <Home className="h-4 w-4 shrink-0 mt-0.5 text-[#F5EFE4]/60" />
-                  <p>{family.mealLocation}</p>
-                </div>
+              {/* Bottom Heart Map Pin Icon */}
+              <div className="relative z-10 mt-6">
+                {ceremony.mapUrl ? (
+                  <a
+                    href={ceremony.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Xem bản đồ ${ceremony.venueTitle}`}
+                    title="Mở Google Maps"
+                    className="group inline-flex flex-col items-center gap-1.5 text-[#F5EFE4]/80 hover:text-[#FAF6EC] transition-transform duration-300 hover:scale-110"
+                  >
+                    <HeartMapPinIcon />
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#F5EFE4]/60 group-hover:text-[#FAF6EC]/90 transition-colors">
+                      Xem bản đồ
+                    </span>
+                  </a>
+                ) : (
+                  <HeartMapPinIcon />
+                )}
               </div>
             </motion.div>
           ))}

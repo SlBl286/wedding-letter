@@ -158,12 +158,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
 
   return (
     <section
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#61171D] text-[#F5EFE4] flex flex-col justify-between py-6 sm:py-8 px-4 sm:px-6"
-      style={{
-        backgroundImage: "url('/images/concept/background.webp')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+      className="relative min-h-[100svh] w-full overflow-hidden text-[#F5EFE4] flex flex-col justify-between py-6 sm:py-8 px-4 sm:px-6"
     >
       {/* Top Minimal Nav */}
       <motion.header
@@ -313,7 +308,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
                 <img
                   src="/images/concept/couple-bw.webp"
                   alt="Kim Anh & Thành Đạt"
-                  className="h-full w-full object-cover grayscale contrast-110 transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
               <img

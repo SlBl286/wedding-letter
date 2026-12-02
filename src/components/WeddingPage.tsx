@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { Music, VolumeX, X } from "lucide-react";
+import { Music, RotateCcw, VolumeX, X } from "lucide-react";
 import { EnvelopeIntro } from "./EnvelopeIntro";
 import { FamilyInfoSection } from "./FamilyInfoSection";
 import { PhotoboothHero } from "./PhotoboothHero";
@@ -72,7 +72,14 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
   });
 
   return (
-    <div className="relative min-h-screen bg-[#3B1218] text-[#F5EFE4]">
+    <div className="relative min-h-screen bg-[#4A1118] text-[#F5EFE4]">
+      {/* Global Floral Burgundy Background running continuously across the page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-[#4A1118] bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/concept/background.webp')" }}
+      />
+
       <audio ref={audioRef} src="/audio/wedding.mp3" loop preload="auto" />
 
       <EnvelopeIntro
@@ -82,6 +89,25 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
         salutation={invitation.salutation}
         guestName={invitation.guest_name}
       />
+
+      {/* Floating Back-to-Intro Button */}
+      {opened && (
+        <button
+          type="button"
+          onClick={() => {
+            window.scrollTo(0, 0);
+            setOpened(false);
+          }}
+          aria-label="Quay lại màn hình mở thiệp"
+          title="Quay lại màn hình mở thiệp"
+          className="fixed bottom-5 left-5 z-40 flex h-11 items-center gap-2 rounded-full border border-[#F5EFE4]/30 bg-[#3B1218]/85 px-4 text-[#F5EFE4] shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          <span className="text-[11px] uppercase tracking-[0.18em]">
+            Quay lại
+          </span>
+        </button>
+      )}
 
       {/* Floating Background Music Toggle */}
       <button
@@ -118,7 +144,7 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
         className="fixed top-0 left-0 right-0 z-40 h-[2px] origin-left bg-[#F3EFE4]/75"
       />
 
-      <main id="top">
+      <main id="top" className="relative z-10">
         {/* EAST ASIAN PHOTOBOOTH & CONCEPT BOARD HERO */}
         <PhotoboothHero opened={opened} onPhotoClick={setLightboxSrc} />
 
@@ -161,7 +187,7 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
       </main>
 
       {/* MINIMAL VINTAGE FOOTER */}
-      <footer className="border-t border-[#F5EFE4]/12 py-14 sm:py-16 px-6 text-center bg-[#270B0F]">
+      <footer className="relative z-10 border-t border-[#F5EFE4]/12 py-14 sm:py-16 px-6 text-center bg-[#270B0F]/65">
         <p className="font-script text-4xl sm:text-5xl font-normal text-[#F5EFE4]/90">
           Kim Anh &amp; Thành Đạt
         </p>

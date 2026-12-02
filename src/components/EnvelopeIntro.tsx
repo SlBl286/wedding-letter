@@ -26,7 +26,7 @@ function LaceBambooFan({ side }: { side: "left" | "right" }) {
         alt=""
         aria-hidden="true"
         draggable={false}
-        className={`h-[49svh] w-[86svh] sm:h-[46.5svh] sm:w-[82svh] md:h-[44svh] md:w-[78svh] max-h-[430px] max-w-[760px] shrink-0 object-contain drop-shadow-[0_18px_36px_rgba(38,4,10,0.42)] ${
+        className={`h-[49svh] w-[86svh] sm:h-[46.5svh] sm:w-[82svh] md:h-[44svh] md:w-[78svh] max-h-[430px] max-w-[760px] shrink-0 object-contain brightness-[0.82] contrast-[1.06] drop-shadow-[0_18px_36px_rgba(38,4,10,0.42)] ${
           side === "left" ? "rotate-90" : "-rotate-90 -scale-x-100"
         }`}
       />
@@ -58,6 +58,55 @@ function CreamPlumClusterBottomRight() {
   );
 }
 
+const SAKURA_PETALS = [
+  { left: "4%", size: 12, dur: "8.5s", delay: "-1.2s", drift: "36px", color: "#F4B4C2" },
+  { left: "11%", size: 9, dur: "10.2s", delay: "-4.5s", drift: "-28px", color: "#F8CAD4" },
+  { left: "18%", size: 14, dur: "9.4s", delay: "-2.8s", drift: "42px", color: "#EE9EB0" },
+  { left: "26%", size: 10, dur: "11.0s", delay: "-6.1s", drift: "-34px", color: "#F4B4C2" },
+  { left: "33%", size: 13, dur: "8.8s", delay: "-0.7s", drift: "30px", color: "#F8CAD4" },
+  { left: "41%", size: 11, dur: "10.6s", delay: "-5.3s", drift: "-40px", color: "#EE9EB0" },
+  { left: "49%", size: 15, dur: "9.1s", delay: "-3.4s", drift: "38px", color: "#F4B4C2" },
+  { left: "56%", size: 9, dur: "11.5s", delay: "-7.2s", drift: "-26px", color: "#F8CAD4" },
+  { left: "63%", size: 13, dur: "8.9s", delay: "-1.9s", drift: "34px", color: "#EE9EB0" },
+  { left: "71%", size: 11, dur: "10.1s", delay: "-4.8s", drift: "-38px", color: "#F4B4C2" },
+  { left: "78%", size: 14, dur: "9.6s", delay: "-2.3s", drift: "28px", color: "#F8CAD4" },
+  { left: "85%", size: 10, dur: "10.8s", delay: "-6.6s", drift: "-32px", color: "#EE9EB0" },
+  { left: "92%", size: 12, dur: "9.0s", delay: "-3.1s", drift: "24px", color: "#F4B4C2" },
+  { left: "97%", size: 10, dur: "11.2s", delay: "-8.0s", drift: "-30px", color: "#F8CAD4" },
+];
+
+function SakuraPetalsOverlay() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[42] overflow-hidden"
+    >
+      {SAKURA_PETALS.map((p, idx) => (
+        <svg
+          key={idx}
+          viewBox="0 0 24 24"
+          style={
+            {
+              left: p.left,
+              width: p.size,
+              height: p.size,
+              "--dur": p.dur,
+              "--delay": p.delay,
+              "--drift": p.drift,
+            } as React.CSSProperties
+          }
+          className="animate-sakura-petal absolute -top-6 drop-shadow-[0_1px_2px_rgba(60,10,20,0.18)]"
+        >
+          <path
+            d="M12 2C15.5 5.5 19 10.5 17.5 15.5C16.3 19.3 13.8 21.2 12 22C10.2 21.2 7.7 19.3 6.5 15.5C5 10.5 8.5 5.5 12 2Z"
+            fill={p.color}
+          />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 function HeartSongHyEmblem() {
   return (
     <img
@@ -78,6 +127,12 @@ export function EnvelopeIntro({
   guestName,
 }: EnvelopeIntroProps) {
   const [stage, setStage] = useState<IntroStage>("closed");
+
+  useEffect(() => {
+    if (!isOpen) {
+      setStage("closed");
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen || stage === "closed") return;
@@ -116,7 +171,7 @@ export function EnvelopeIntro({
         <motion.div
           key="fan-intro-overlay"
           onClick={handleOverlayClick}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden select-none bg-[#F3F1EC] px-4 cursor-pointer"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden select-none bg-[#F2ECE1] px-4 cursor-pointer"
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
@@ -142,7 +197,7 @@ export function EnvelopeIntro({
                   : { opacity: 0, scale: 0.96 }
               }
               transition={{ duration: 0.85, delay: 0.2, ease: EASE_LUXURY }}
-              className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center bg-[#F3F1EC]"
+              className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center bg-[#F2ECE1]"
             >
               <img
                 src="/images/Kim Anh (1).gif"
@@ -152,14 +207,30 @@ export function EnvelopeIntro({
               />
             </motion.div>
 
+            {/* Welcome text during Cats Stage */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={
+                fansOpened
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 12 }
+              }
+              transition={{ duration: 0.85, delay: 0.35, ease: EASE_LUXURY }}
+              className="pointer-events-none fixed bottom-7 sm:bottom-10 inset-x-0 z-[36] px-4 text-center"
+            >
+              <p className="font-serif-display italic text-lg sm:text-2xl text-[#5E1620] tracking-[0.03em] drop-shadow-[0_1px_2px_rgba(242,236,225,0.9)]">
+                Chào mừng đến đám cưới của chúng mình!
+              </p>
+            </motion.div>
+
             {/* Top-Left Cream Plum Blossom Branch */}
             <motion.div
               animate={
                 fansOpened
-                  ? { x: -32, y: -22, opacity: 0.65 }
+                  ? { x: "-120%", y: "-120%", opacity: 0 }
                   : { x: 0, y: 0, opacity: 1 }
               }
-              transition={{ duration: 1.0, ease: EASE_LUXURY }}
+              transition={{ duration: 0.95, ease: EASE_LUXURY }}
               className="pointer-events-none fixed -left-5 -top-5 sm:-left-7 sm:-top-7 z-40"
             >
               <CreamPlumBranchTopLeft />
@@ -169,10 +240,10 @@ export function EnvelopeIntro({
             <motion.div
               animate={
                 fansOpened
-                  ? { x: 32, y: 22, opacity: 0.65 }
+                  ? { x: "120%", y: "120%", opacity: 0 }
                   : { x: 0, y: 0, opacity: 1 }
               }
-              transition={{ duration: 1.0, ease: EASE_LUXURY }}
+              transition={{ duration: 0.95, ease: EASE_LUXURY }}
               className="pointer-events-none fixed -right-5 -bottom-5 sm:-right-7 sm:-bottom-7 z-40"
             >
               <CreamPlumClusterBottomRight />
@@ -225,14 +296,6 @@ export function EnvelopeIntro({
                 <LaceBambooFan side="right" />
               </motion.div>
 
-              {/* Dark moody overlay over closed fans (fades out when opened) */}
-              <motion.div
-                initial={{ opacity: 1 }}
-                animate={{ opacity: fansOpened ? 0 : 1 }}
-                transition={{ duration: 0.75, ease: EASE_LUXURY }}
-                className="pointer-events-none fixed inset-0 z-[32] bg-[#140306]/40"
-              />
-
               {/* Amoresa Script "Kim Anh & Đạt" overlaid on the closed crimson lace fans */}
               <motion.div
                 initial={{ opacity: 1, scale: 1 }}
@@ -263,6 +326,9 @@ export function EnvelopeIntro({
                 Chạm vào quạt để mở thiệp
               </span>
             </motion.div>
+
+            {/* Falling Sakura Petals Overlay */}
+            <SakuraPetalsOverlay />
           </div>
 
           {/* ========================================================== */}

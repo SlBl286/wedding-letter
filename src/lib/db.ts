@@ -80,6 +80,11 @@ export function getDb(): SqliteDatabase {
     db.exec("ALTER TABLE rsvps ADD COLUMN invitation_code TEXT DEFAULT ''");
   }
 
+  // Remove old seeded sample wishes if still present
+  db.prepare(
+    `DELETE FROM wishes WHERE (name = 'Hoàng Nam' AND message = 'Happy Wedding! Chúc hai bạn có một khởi đầu thật đẹp và trọn vẹn.') OR (name = 'Minh Thư' AND message = 'Chúc Kim Anh và Tiến Đạt trăm năm hạnh phúc, luôn bình yên và rạng rỡ bên nhau.')`
+  ).run();
+
   if (process.env.NODE_ENV !== "production") {
     globalForDb.__weddingDb = db;
   }

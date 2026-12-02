@@ -72,7 +72,7 @@ export function RsvpAndWishes({
   return (
     <section
       id="wishes"
-      className="relative py-24 sm:py-32 px-6 bg-[#320E14] border-t border-[#F5EFE4]/12"
+      className="relative py-24 sm:py-32 px-6 bg-[#2C0A0F]/45 border-t border-[#F5EFE4]/12"
     >
       <div className="max-w-2xl mx-auto">
         {/* Section Heading */}
