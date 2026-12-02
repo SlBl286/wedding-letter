@@ -1,7 +1,12 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { getDb, type InvitationRecord, type RsvpRecord } from "@/lib/db";
+import {
+  getDb,
+  type InvitationRecord,
+  type RsvpRecord,
+  type WishRecord,
+} from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +33,13 @@ export async function GET() {
       )
       .all() as RsvpRecord[];
 
-    return NextResponse.json({ invitations, rsvps });
+    const wishes = db
+      .prepare(
+        "SELECT id, name, message, created_at FROM wishes ORDER BY id DESC"
+      )
+      .all() as WishRecord[];
+
+    return NextResponse.json({ invitations, rsvps, wishes });
   } catch (error) {
     console.error("GET /api/admin/invitations error:", error);
     return NextResponse.json(
@@ -96,12 +107,19 @@ export async function DELETE(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const id = Number(searchParams.get("id"));
+    const type = searchParams.get("type");
     if (!Number.isInteger(id) || id <= 0) {
       return NextResponse.json({ error: "ID không hợp lệ." }, { status: 400 });
     }
 
     const db = getDb();
-    db.prepare("DELETE FROM invitations WHERE id = ?").run(id);
+    if (type === "wish") {
+      db.prepare("DELETE FROM wishes WHERE id = ?").run(id);
+    } else if (type === "rsvp") {
+      db.prepare("DELETE FROM rsvps WHERE id = ?").run(id);
+    } else {
+      db.prepare("DELETE FROM invitations WHERE id = ?").run(id);
+    }
     return NextResponse.json({ deleted: true });
   } catch (error) {
     console.error("DELETE /api/admin/invitations error:", error);

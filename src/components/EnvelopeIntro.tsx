@@ -305,16 +305,16 @@ export function EnvelopeIntro({
                     : { opacity: 1, scale: 1 }
                 }
                 transition={{ duration: 0.45, ease: EASE_LUXURY }}
-                className="pointer-events-none absolute z-35 flex flex-col items-center justify-center text-center -translate-x-6 sm:-translate-x-8 -translate-y-12 sm:-translate-y-16 md:-translate-y-20"
+                className="pointer-events-none absolute z-35 flex flex-col items-center justify-center text-center -translate-x-5 sm:-translate-x-7 -translate-y-10 sm:-translate-y-14 md:-translate-y-16"
               >
-                <p className="font-amoresa flex flex-col items-center text-[3.375rem] sm:text-[4.125rem] md:text-[5rem] leading-[1.06] text-[#FAF8F4] drop-shadow-[0_3px_12px_rgba(20,2,5,0.7)]">
-                  <span className="-translate-x-7 sm:-translate-x-11">
+                <p className="font-amoresa flex flex-col items-center text-[2.85rem] sm:text-[3.6rem] md:text-[4.25rem] leading-[1.32] text-[#FAF8F4] drop-shadow-[0_3px_12px_rgba(20,2,5,0.7)]">
+                  <span className="-translate-x-6 sm:-translate-x-9 whitespace-nowrap">
                     Kim Anh
                   </span>
-                  <span className="my-1 text-[2.125rem] sm:text-[2.625rem]">
+                  <span className="my-3 sm:my-4 text-[1.85rem] sm:text-[2.35rem] md:text-[2.75rem] leading-none">
                     &amp;
                   </span>
-                  <span className="translate-x-7 sm:translate-x-11">
+                  <span className="translate-x-6 sm:translate-x-9 whitespace-nowrap">
                     Thành Đạt
                   </span>
                 </p>

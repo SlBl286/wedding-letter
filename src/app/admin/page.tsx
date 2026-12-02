@@ -24,6 +24,13 @@ interface Rsvp {
   created_at: string;
 }
 
+interface Wish {
+  id: number;
+  name: string;
+  message: string;
+  created_at: string;
+}
+
 const SIDE_LABELS = {
   bride: "Cô dâu",
   groom: "Chú rể",
@@ -37,9 +44,10 @@ export default function AdminPage() {
   const [authError, setAuthError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [tab, setTab] = useState<"invitations" | "rsvps">("invitations");
+  const [tab, setTab] = useState<"invitations" | "rsvps" | "wishes">("invitations");
   const [invitations, setInvitations] = useState<Invitation[]>([]);
   const [rsvps, setRsvps] = useState<Rsvp[]>([]);
+  const [wishes, setWishes] = useState<Wish[]>([]);
 
   // Create form
   const [guestName, setGuestName] = useState("");
@@ -56,6 +64,7 @@ export default function AdminPage() {
       const data = await res.json();
       setInvitations(data.invitations || []);
       setRsvps(data.rsvps || []);
+      setWishes(data.wishes || []);
     }
   }
 
@@ -101,6 +110,7 @@ export default function AdminPage() {
     setAuthenticated(false);
     setInvitations([]);
     setRsvps([]);
+    setWishes([]);
   }
 
   async function handleCreate(e: React.FormEvent) {
@@ -140,6 +150,15 @@ export default function AdminPage() {
     });
     if (res.ok) {
       setInvitations((prev) => prev.filter((item) => item.id !== id));
+    }
+  }
+
+  async function handleDeleteWish(id: number) {
+    const res = await fetch(`/api/admin/invitations?type=wish&id=${id}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      setWishes((prev) => prev.filter((item) => item.id !== id));
     }
   }
 
@@ -342,6 +361,17 @@ export default function AdminPage() {
             >
               Phúc đáp RSVP ({rsvps.length})
             </button>
+            <button
+              type="button"
+              onClick={() => setTab("wishes")}
+              className={`px-6 py-3 text-xs uppercase tracking-[0.22em] border-b-2 transition-colors cursor-pointer ${
+                tab === "wishes"
+                  ? "border-[#1B3424] text-[#1B3424] font-medium"
+                  : "border-transparent text-[#696D66]"
+              }`}
+            >
+              Lời chúc ({wishes.length})
+            </button>
           </div>
 
           {tab === "invitations" ? (
@@ -463,6 +493,40 @@ export default function AdminPage() {
                       ? `Tham dự · ${r.guests} khách`
                       : "Không tham dự"}
                   </span>
+                </div>
+              ))}
+            </div>
+          ) : wishes.length === 0 ? (
+            <p className="text-sm text-[#696D66] py-8 text-center">
+              Chưa có lời chúc nào được gửi.
+            </p>
+          ) : (
+            <div className="divide-y divide-[rgba(27,52,36,0.12)] border-y border-[rgba(27,52,36,0.12)]">
+              {wishes.map((w) => (
+                <div
+                  key={w.id}
+                  className="py-4 flex items-start justify-between gap-4"
+                >
+                  <div>
+                    <p className="font-serif-display text-lg text-[#1B3424]">
+                      {w.name}
+                    </p>
+                    <p className="mt-1 text-sm text-[#151815]/85 leading-relaxed">
+                      “{w.message}”
+                    </p>
+                    <p className="mt-1 text-[11px] text-[#696D66]">
+                      {w.created_at}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteWish(w.id)}
+                    aria-label="Xoá lời chúc"
+                    title="Xoá lời chúc"
+                    className="p-2 text-[#696D66] hover:text-[#8B2E2E] transition-colors cursor-pointer shrink-0"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
                 </div>
               ))}
             </div>
