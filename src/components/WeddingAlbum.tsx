@@ -26,12 +26,12 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.75, ease: EASE_LUXURY }}
-            onClick={() => onPhotoClick("/images/portraits/HAJJ9224 copy.jpg")}
+            onClick={() => onPhotoClick("/images/portraits/HAJJ9224 copy.webp")}
             className="group relative flex-1 min-h-[420px] sm:min-h-[500px] bg-[#FAF8F4] p-2 sm:p-2.5 shadow-md cursor-zoom-in"
           >
             <div className="relative h-full w-full overflow-hidden bg-[#2A1B18]">
               <img
-                src="/images/portraits/HAJJ9224 copy.jpg"
+                src="/images/portraits/HAJJ9224 copy.webp"
                 alt="Kim Anh & Thành Đạt — Wedding Cover"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
@@ -83,12 +83,12 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                 </p>
                 <div
                   onClick={() =>
-                    onPhotoClick("/images/portraits/HAJJ8884 copy.jpg")
+                    onPhotoClick("/images/portraits/HAJJ8884 copy.webp")
                   }
                   className="flex-1 overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                 >
                   <img
-                    src="/images/portraits/HAJJ8884 copy.jpg"
+                    src="/images/portraits/HAJJ8884 copy.webp"
                     alt="Tay trong tay"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                   />
@@ -127,24 +127,24 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                   </div>
                   <div
                     onClick={() =>
-                      onPhotoClick("/images/landscapes/HAJJ8179(1) copy.jpg")
+                      onPhotoClick("/images/landscapes/HAJJ8179(1) copy.webp")
                     }
                     className="overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/landscapes/HAJJ8179(1) copy.jpg"
+                      src="/images/landscapes/HAJJ8179(1) copy.webp"
                       alt="Ánh nhìn"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.05]"
                     />
                   </div>
                   <div
                     onClick={() =>
-                      onPhotoClick("/images/portraits/HAJJ9156(1) copy.jpg")
+                      onPhotoClick("/images/portraits/HAJJ9156(1) copy.webp")
                     }
                     className="overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/portraits/HAJJ9156(1) copy.jpg"
+                      src="/images/portraits/HAJJ9156(1) copy.webp"
                       alt="Nụ cười"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.05]"
                     />
@@ -178,23 +178,23 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 flex-1 mt-1.5 min-h-0">
                   <div
-                    onClick={() => onPhotoClick("/images/walk.jpg")}
+                    onClick={() => onPhotoClick("/images/walk.webp")}
                     className="overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/walk.jpg"
+                      src="/images/walk.webp"
                       alt="Sánh bước"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                     />
                   </div>
                   <div
                     onClick={() =>
-                      onPhotoClick("/images/landscapes/HAJJ8254(1) copy.jpg")
+                      onPhotoClick("/images/portraits/HAJJ8408(1) copy.webp")
                     }
                     className="mt-3 overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/landscapes/HAJJ8254(1) copy.jpg"
+                      src="/images/portraits/HAJJ8408(1) copy.webp"
                       alt="Khoảnh khắc"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                     />
@@ -272,12 +272,14 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                     YOU
                   </div>
                   <div
-                    onClick={() => onPhotoClick("/images/walk.jpg")}
+                    onClick={() =>
+                      onPhotoClick("/images/portraits/HAJJ9141(1) copy.webp")
+                    }
                     className="overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/walk.jpg"
-                      alt="Dạo bước"
+                      src="/images/portraits/HAJJ9141(1) copy.webp"
+                      alt="Khoảnh khắc dịu dàng"
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -287,12 +289,12 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                 </div>
                 <div
                   onClick={() =>
-                    onPhotoClick("/images/landscapes/HAJJ8179(1) copy.jpg")
+                    onPhotoClick("/images/landscapes/HAJJ8179(1) copy.webp")
                   }
                   className="flex-1 overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                 >
                   <img
-                    src="/images/landscapes/HAJJ8179(1) copy.jpg"
+                    src="/images/landscapes/HAJJ8179(1) copy.webp"
                     alt="Lời hẹn ước"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                   />
@@ -323,11 +325,11 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                   </p>
                 </div>
                 <div
-                  onClick={() => onPhotoClick("/images/hero.jpg")}
+                  onClick={() => onPhotoClick("/images/hero.webp")}
                   className="mt-1.5 flex-1 overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                 >
                   <img
-                    src="/images/hero.jpg"
+                    src="/images/hero.webp"
                     alt="Khoảnh khắc hạnh phúc"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                   />
@@ -337,12 +339,12 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
               {/* Right 6 cols: full-height portrait */}
               <div
                 onClick={() =>
-                  onPhotoClick("/images/landscapes/HAJJ8254(1) copy.jpg")
+                  onPhotoClick("/images/landscapes/HAJJ8254(1) copy.webp")
                 }
                 className="col-span-6 h-full overflow-hidden bg-[#2A1B18] cursor-zoom-in"
               >
                 <img
-                  src="/images/landscapes/HAJJ8254(1) copy.jpg"
+                  src="/images/landscapes/HAJJ8254(1) copy.webp"
                   alt="Duyên lành"
                   className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                 />

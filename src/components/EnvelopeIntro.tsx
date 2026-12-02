@@ -15,15 +15,15 @@ type IntroStage = "closed" | "cats" | "title" | "photobooth";
 
 const PHOTOBOOTH_PHOTOS = [
   {
-    src: "/images/portraits/HAJJ9224 copy.jpg",
+    src: "/images/concept/HAJJ9224 copy.webp",
     alt: "Kim Anh & Thành Đạt 1",
   },
   {
-    src: "/images/portraits/HAJJ9156(1) copy.jpg",
+    src: "/images/concept/HAJJ8954(1) copy.webp",
     alt: "Kim Anh & Thành Đạt 2",
   },
   {
-    src: "/images/portraits/HAJJ8884 copy.jpg",
+    src: "/images/concept/HAJJ9209(1) copy.webp",
     alt: "Kim Anh & Thành Đạt 3",
   },
 ];
@@ -67,13 +67,13 @@ const GRAIN_BACKGROUND_IMAGE =
 
 function LaceBambooFan({ side }: { side: "left" | "right" }) {
   return (
-    <div className="relative flex h-[86svh] w-[49svh] sm:h-[82svh] sm:w-[46.5svh] md:h-[78svh] md:w-[44svh] max-h-[760px] max-w-[430px] items-center justify-center">
+    <div className="relative flex h-[94svh] w-[54svh] sm:h-[90svh] sm:w-[51svh] md:h-[86svh] md:w-[49svh] max-h-[840px] max-w-[480px] items-center justify-center">
       <img
-        src="/images/lace-fan.webp"
+        src="/images/fan.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
-        className={`h-[49svh] w-[86svh] sm:h-[46.5svh] sm:w-[82svh] md:h-[44svh] md:w-[78svh] max-h-[430px] max-w-[760px] shrink-0 object-contain brightness-[0.82] contrast-[1.06] drop-shadow-[0_18px_36px_rgba(38,4,10,0.42)] ${
+        className={`h-[54svh] w-[94svh] sm:h-[51svh] sm:w-[90svh] md:h-[49svh] md:w-[86svh] max-h-[480px] max-w-[840px] shrink-0 object-contain brightness-[0.94] contrast-[1.04] drop-shadow-[0_18px_36px_rgba(38,4,10,0.42)] ${
           side === "left" ? "rotate-90" : "-rotate-90 -scale-x-100"
         }`}
       />

@@ -12,15 +12,15 @@ const EASE_LUXURY: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const FILMSTRIP_PHOTOS = [
   {
-    src: "/images/portraits/HAJJ9224 copy.jpg",
+    src: "/images/concept/HAJJ9224 copy.webp",
     alt: "Kim Anh & Thành Đạt 1",
   },
   {
-    src: "/images/portraits/HAJJ9156(1) copy.jpg",
+    src: "/images/concept/HAJJ8954(1) copy.webp",
     alt: "Kim Anh & Thành Đạt 2",
   },
   {
-    src: "/images/portraits/HAJJ8884 copy.jpg",
+    src: "/images/concept/HAJJ9209(1) copy.webp",
     alt: "Kim Anh & Thành Đạt 3",
   },
 ];
