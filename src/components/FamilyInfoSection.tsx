@@ -35,7 +35,7 @@ const CEREMONIES: CeremonyCardData[] = [
     venueTitle: "Tại Tư Gia Nhà Gái",
     address:
       "12A Triệu Thị Khoan Hoà, khu dân cư Tỉnh Uỷ, Đồng Tâm, Vĩnh Yên, Phú Thọ",
-    mapUrl: "https://maps.app.goo.gl/c9KAVsi6LW4ibTKf8",
+    mapUrl: "https://maps.app.goo.gl/cTVdQ1pjGwHh1Zif8",
   },
   {
     ceremonyTitle: "Lễ Thành Hôn",
@@ -50,9 +50,40 @@ const CEREMONIES: CeremonyCardData[] = [
     lunarDate: "Tức ngày 16 tháng 11 năm Bính Ngọ",
     venueTitle: "Tại Tư Gia Nhà Trai",
     address: "Số 4, ngõ 10 đường Nguyễn Khoan, Yên Lạc, Vĩnh Phúc",
-    mapUrl: "https://maps.app.goo.gl/CE2bYkmfM459zscc8",
+    mapUrl: "https://maps.app.goo.gl/w5FoXqxqZH9jrzpo6",
   },
 ];
+
+function CornerOrnament({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none absolute h-10 w-10 text-[#781822]/55 ${className}`}
+    >
+      {/* Classic East Asian stepped/scrollwork corner filigree */}
+      <path
+        d="M3 45V13C3 7.477 7.477 3 13 3H45"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M8 40V16C8 11.582 11.582 8 16 8H40"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeOpacity="0.65"
+      />
+      <path
+        d="M3 20H12V12H20V3"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeOpacity="0.7"
+      />
+      <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" fillOpacity="0.7" />
+    </svg>
+  );
+}
 
 function HeartMapPinIcon() {
   return (
@@ -60,7 +91,7 @@ function HeartMapPinIcon() {
       viewBox="0 0 36 44"
       fill="none"
       aria-hidden="true"
-      className="mx-auto h-9 w-8 text-[#F5EFE4]/80"
+      className="mx-auto h-9 w-8 text-[#781822]"
     >
       <path
         d="M18 2C9.716 2 3 8.716 3 17C3 27.5 18 41 18 41C18 41 33 27.5 33 17C33 8.716 26.284 2 18 2Z"
@@ -146,64 +177,70 @@ export function FamilyInfoSection() {
                 delay: index * 0.08,
                 ease: EASE_LUXURY,
               }}
-              className="relative border border-[#F5EFE4]/18 bg-[#44161D]/75 px-6 py-9 sm:px-8 sm:py-10 text-center flex flex-col justify-between"
+              className="relative border border-[#781822]/35 bg-[#F4EDE0] px-6 py-10 sm:px-8 sm:py-12 text-center flex flex-col justify-between shadow-[0_22px_50px_-16px_rgba(15,2,4,0.55)]"
             >
-              <div className="pointer-events-none absolute inset-2.5 border border-[#F5EFE4]/10" />
+              {/* Ornate East Asian Double Hairline + 4 Corner Filigrees */}
+              <div className="pointer-events-none absolute inset-2 border border-[#781822]/20" />
+              <div className="pointer-events-none absolute inset-3.5 border border-dotted border-[#781822]/25" />
+              <CornerOrnament className="top-1.5 left-1.5" />
+              <CornerOrnament className="top-1.5 right-1.5 rotate-90" />
+              <CornerOrnament className="bottom-1.5 right-1.5 rotate-180" />
+              <CornerOrnament className="bottom-1.5 left-1.5 -rotate-90" />
 
               <div className="relative z-10">
                 {/* Family & Child Info */}
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[#F5EFE4]/60">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-[#781822]/70">
                   {ceremony.sideLabel}
                 </p>
-                <p className="mt-1.5 font-serif-display text-sm sm:text-base text-[#F5EFE4]/90">
+                <p className="mt-1.5 font-serif-display text-sm sm:text-base text-[#5E1620]">
                   {ceremony.parents}
                 </p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#F5EFE4]/65">
+                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#781822]/75">
                   {ceremony.childRole} ·{" "}
-                  <span className="text-[#FAF6EC] font-medium">
+                  <span className="text-[#5E1620] font-semibold">
                     {ceremony.childName}
                   </span>
                 </p>
 
-                <div className="mx-auto my-5 h-6 w-px bg-[#F5EFE4]/25" />
+                <div className="mx-auto my-5 h-6 w-px bg-[#781822]/25" />
 
                 {/* Ceremony Title */}
-                <h3 className="font-serif-display text-2xl sm:text-3xl uppercase tracking-[0.14em] text-[#FAF6EC]">
+                <h3 className="font-serif-display text-2xl sm:text-3xl uppercase tracking-[0.14em] text-[#781822]">
                   {ceremony.ceremonyTitle}
                 </h3>
 
                 {/* Day of Week */}
-                <p className="mt-2.5 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#F5EFE4]/75">
+                <p className="mt-2.5 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#781822]/80">
                   {ceremony.dayOfWeek}
                 </p>
 
                 {/* 3-Column Date Block: THÁNG 12 | 24 | NĂM 2026 */}
                 <div className="mt-4 grid grid-cols-3 items-center max-w-[300px] mx-auto">
-                  <span className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#F5EFE4]/85">
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#781822]/85">
                     {ceremony.monthLabel}
                   </span>
-                  <span className="border-x border-[#F5EFE4]/30 py-0.5 font-serif-display text-4xl sm:text-[2.75rem] font-semibold leading-none text-[#F7DFB8] tabular-nums">
+                  <span className="border-x border-[#781822]/30 py-0.5 font-serif-display text-4xl sm:text-[2.75rem] font-semibold leading-none text-[#781822] tabular-nums">
                     {ceremony.dayNumber}
                   </span>
-                  <span className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#F5EFE4]/85">
+                  <span className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#781822]/85">
                     {ceremony.yearLabel}
                   </span>
                 </div>
 
                 {/* Lunar Date */}
-                <p className="mt-4 font-serif-display italic text-xs sm:text-sm text-[#F5EFE4]/75">
+                <p className="mt-4 font-serif-display italic text-xs sm:text-sm text-[#781822]/80">
                   {ceremony.lunarDate}
                 </p>
 
                 {/* Venue Title with top hairline */}
-                <div className="mx-auto mt-5 pt-4 border-t border-[#F5EFE4]/20 max-w-[240px]">
-                  <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#FAF6EC]">
+                <div className="mx-auto mt-5 pt-4 border-t border-[#781822]/20 max-w-[240px]">
+                  <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#5E1620] font-medium">
                     {ceremony.venueTitle}
                   </p>
                 </div>
 
                 {/* Full Address */}
-                <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#F5EFE4]/80 min-h-[2.6rem]">
+                <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#781822]/85 min-h-[2.6rem]">
                   {ceremony.address}
                 </p>
               </div>
@@ -217,10 +254,10 @@ export function FamilyInfoSection() {
                     rel="noopener noreferrer"
                     aria-label={`Xem bản đồ ${ceremony.venueTitle}`}
                     title="Mở Google Maps"
-                    className="group inline-flex flex-col items-center gap-1.5 text-[#F5EFE4]/80 hover:text-[#FAF6EC] transition-transform duration-300 hover:scale-110"
+                    className="group inline-flex flex-col items-center gap-1.5 text-[#781822] hover:text-[#5E1620] transition-transform duration-300 hover:scale-110"
                   >
                     <HeartMapPinIcon />
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#F5EFE4]/60 group-hover:text-[#FAF6EC]/90 transition-colors">
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#781822]/75 group-hover:text-[#5E1620] transition-colors">
                       Xem bản đồ
                     </span>
                   </a>

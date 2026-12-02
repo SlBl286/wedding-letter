@@ -216,9 +216,9 @@ export function EnvelopeIntro({
                   : { opacity: 0, y: 12 }
               }
               transition={{ duration: 0.85, delay: 0.35, ease: EASE_LUXURY }}
-              className="pointer-events-none fixed bottom-7 sm:bottom-10 inset-x-0 z-[36] px-4 text-center"
+              className="pointer-events-none fixed bottom-10 sm:bottom-14 inset-x-0 z-[36] px-4 text-center"
             >
-              <p className="font-serif-display italic text-lg sm:text-2xl text-[#5E1620] tracking-[0.03em] drop-shadow-[0_1px_2px_rgba(242,236,225,0.9)]">
+              <p className="font-serif-display italic text-xl sm:text-3xl text-[#5E1620] tracking-[0.03em] drop-shadow-[0_1px_2px_rgba(242,236,225,0.9)]">
                 Chào mừng đến đám cưới của chúng mình!
               </p>
             </motion.div>
@@ -305,12 +305,18 @@ export function EnvelopeIntro({
                     : { opacity: 1, scale: 1 }
                 }
                 transition={{ duration: 0.45, ease: EASE_LUXURY }}
-                className="pointer-events-none absolute z-35 flex flex-col items-center justify-center text-center -translate-x-5 sm:-translate-x-7"
+                className="pointer-events-none absolute z-35 flex flex-col items-center justify-center text-center -translate-x-6 sm:-translate-x-8 -translate-y-12 sm:-translate-y-16 md:-translate-y-20"
               >
-                <p className="font-amoresa text-[3.375rem] sm:text-[4.125rem] md:text-[5rem] leading-[1.06] text-[#FAF8F4] drop-shadow-[0_3px_12px_rgba(20,2,5,0.7)]">
-                  Kim Anh
-                  <span className="block text-[2.125rem] sm:text-[2.625rem] my-1">&amp;</span>
-                  Thành Đạt
+                <p className="font-amoresa flex flex-col items-center text-[3.375rem] sm:text-[4.125rem] md:text-[5rem] leading-[1.06] text-[#FAF8F4] drop-shadow-[0_3px_12px_rgba(20,2,5,0.7)]">
+                  <span className="-translate-x-7 sm:-translate-x-11">
+                    Kim Anh
+                  </span>
+                  <span className="my-1 text-[2.125rem] sm:text-[2.625rem]">
+                    &amp;
+                  </span>
+                  <span className="translate-x-7 sm:translate-x-11">
+                    Thành Đạt
+                  </span>
                 </p>
               </motion.div>
             </div>
