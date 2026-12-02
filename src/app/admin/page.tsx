@@ -461,41 +461,43 @@ export default function AdminPage() {
                 })}
               </div>
             )
-          ) : rsvps.length === 0 ? (
-            <p className="text-sm text-[#696D66] py-8 text-center">
-              Chưa có phản hồi RSVP nào.
-            </p>
-          ) : (
-            <div className="divide-y divide-[rgba(27,52,36,0.12)] border-y border-[rgba(27,52,36,0.12)]">
-              {rsvps.map((r) => (
-                <div
-                  key={r.id}
-                  className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                >
-                  <div>
-                    <p className="font-serif-display text-lg text-[#1B3424]">
-                      {r.name}
-                    </p>
-                    <p className="text-xs text-[#696D66]">
-                      {SIDE_LABELS[r.side]}
-                      {r.invitation_code ? ` · Mã: ${r.invitation_code}` : ""}
-                      {r.note ? ` · "${r.note}"` : ""}
-                    </p>
-                  </div>
-                  <span
-                    className={`self-start sm:self-center text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 ${
-                      r.attending === "yes"
-                        ? "bg-[#1B3424] text-[#FAF9F5]"
-                        : "bg-[#3D2B24] text-[#FAF9F5]"
-                    }`}
+          ) : tab === "rsvps" ? (
+            rsvps.length === 0 ? (
+              <p className="text-sm text-[#696D66] py-8 text-center">
+                Chưa có phản hồi RSVP nào.
+              </p>
+            ) : (
+              <div className="divide-y divide-[rgba(27,52,36,0.12)] border-y border-[rgba(27,52,36,0.12)]">
+                {rsvps.map((r) => (
+                  <div
+                    key={r.id}
+                    className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
-                    {r.attending === "yes"
-                      ? `Tham dự · ${r.guests} khách`
-                      : "Không tham dự"}
-                  </span>
-                </div>
-              ))}
-            </div>
+                    <div>
+                      <p className="font-serif-display text-lg text-[#1B3424]">
+                        {r.name}
+                      </p>
+                      <p className="text-xs text-[#696D66]">
+                        {SIDE_LABELS[r.side]}
+                        {r.invitation_code ? ` · Mã: ${r.invitation_code}` : ""}
+                        {r.note ? ` · "${r.note}"` : ""}
+                      </p>
+                    </div>
+                    <span
+                      className={`self-start sm:self-center text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 ${
+                        r.attending === "yes"
+                          ? "bg-[#1B3424] text-[#FAF9F5]"
+                          : "bg-[#3D2B24] text-[#FAF9F5]"
+                      }`}
+                    >
+                      {r.attending === "yes"
+                        ? `Tham dự · ${r.guests} khách`
+                        : "Không tham dự"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )
           ) : wishes.length === 0 ? (
             <p className="text-sm text-[#696D66] py-8 text-center">
               Chưa có lời chúc nào được gửi.
