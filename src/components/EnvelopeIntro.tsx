@@ -216,7 +216,7 @@ export function EnvelopeIntro({
                   : { opacity: 0, y: 12 }
               }
               transition={{ duration: 0.85, delay: 0.35, ease: EASE_LUXURY }}
-              className="pointer-events-none fixed bottom-10 sm:bottom-14 inset-x-0 z-[36] px-4 text-center"
+              className="pointer-events-none fixed bottom-[20%] sm:bottom-[22%] inset-x-0 z-[36] px-4 text-center"
             >
               <p className="font-serif-display italic text-xl sm:text-3xl text-[#5E1620] tracking-[0.03em] drop-shadow-[0_1px_2px_rgba(242,236,225,0.9)]">
                 Chào mừng đến đám cưới của chúng mình!
@@ -326,7 +326,7 @@ export function EnvelopeIntro({
               initial={{ opacity: 0 }}
               animate={fansOpened ? { opacity: 0 } : { opacity: 1 }}
               transition={{ duration: 0.45, ease: EASE_LUXURY }}
-              className="pointer-events-none fixed bottom-4 sm:bottom-6 inset-x-0 z-40 text-center"
+              className="pointer-events-none fixed bottom-[22%] sm:bottom-[24%] inset-x-0 z-40 text-center"
             >
               <span className="inline-block rounded-full bg-[#FAF8F4]/85 px-4 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#4C1720]/85 shadow-sm">
                 Chạm vào quạt để mở thiệp

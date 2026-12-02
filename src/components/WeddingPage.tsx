@@ -10,6 +10,34 @@ import { RsvpAndWishes } from "./RsvpAndWishes";
 import { WeddingAlbum } from "./WeddingAlbum";
 import type { InvitationRecord } from "@/lib/db";
 
+const YOUTUBE_VIDEO_ID = "uV_5eEvamoQ";
+
+interface YTPlayer {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  setVolume: (volume: number) => void;
+  destroy: () => void;
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        element: HTMLElement | string,
+        options: {
+          videoId: string;
+          playerVars?: Record<string, string | number>;
+          events?: {
+            onReady?: (event: { target: YTPlayer }) => void;
+            onStateChange?: (event: { data: number }) => void;
+          };
+        }
+      ) => YTPlayer;
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
 interface WeddingPageProps {
   invitation: InvitationRecord;
 }
@@ -18,30 +46,90 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
   const [opened, setOpened] = useState(false);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ytContainerRef = useRef<HTMLDivElement | null>(null);
+  const ytPlayerRef = useRef<YTPlayer | null>(null);
+  const pendingPlayRef = useRef(false);
+
+  useEffect(() => {
+    let destroyed = false;
+
+    function initPlayer() {
+      if (destroyed || !ytContainerRef.current || !window.YT?.Player) return;
+      if (ytPlayerRef.current) return;
+
+      ytPlayerRef.current = new window.YT.Player(ytContainerRef.current, {
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          modestbranding: 1,
+          playsinline: 1,
+          playlist: YOUTUBE_VIDEO_ID,
+        },
+        events: {
+          onReady: (event) => {
+            event.target.setVolume(45);
+            if (pendingPlayRef.current) {
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === 1) {
+              setMusicPlaying(true);
+            } else if (event.data === 2) {
+              setMusicPlaying(false);
+            }
+          },
+        },
+      });
+    }
+
+    if (window.YT?.Player) {
+      initPlayer();
+    } else {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        prevReady?.();
+        initPlayer();
+      };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.body.appendChild(tag);
+      }
+    }
+
+    return () => {
+      destroyed = true;
+      ytPlayerRef.current?.destroy();
+      ytPlayerRef.current = null;
+    };
+  }, []);
 
   function startMusic() {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = 0.45;
-    audio
-      .play()
-      .then(() => setMusicPlaying(true))
-      .catch(() => setMusicPlaying(false));
+    pendingPlayRef.current = true;
+    const player = ytPlayerRef.current;
+    if (!player) return;
+    player.setVolume(45);
+    player.playVideo();
+    setMusicPlaying(true);
   }
 
   function toggleMusic() {
-    const audio = audioRef.current;
-    if (!audio) return;
+    const player = ytPlayerRef.current;
+    if (!player) return;
     if (musicPlaying) {
-      audio.pause();
+      pendingPlayRef.current = false;
+      player.pauseVideo();
       setMusicPlaying(false);
     } else {
-      audio.volume = 0.45;
-      audio
-        .play()
-        .then(() => setMusicPlaying(true))
-        .catch(() => setMusicPlaying(false));
+      pendingPlayRef.current = true;
+      player.setVolume(45);
+      player.playVideo();
+      setMusicPlaying(true);
     }
   }
 
@@ -80,7 +168,13 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
         style={{ backgroundImage: "url('/images/concept/background.webp')" }}
       />
 
-      <audio ref={audioRef} src="/audio/wedding.mp3" loop preload="auto" />
+      {/* Hidden YouTube Background Music Player (Golden Hour) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -left-[9999px] -top-[9999px] h-1 w-1 opacity-0"
+      >
+        <div ref={ytContainerRef} />
+      </div>
 
       <EnvelopeIntro
         isOpen={opened}

@@ -390,7 +390,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
         initial={{ opacity: 0 }}
         animate={isCollage ? { opacity: 0.75 } : { opacity: 0 }}
         transition={{ duration: 0.8, delay: 0.9 }}
-        className="relative z-40 text-center text-[10px] uppercase tracking-[0.28em] text-[#F5EFE4]"
+        className="relative z-40 pb-14 sm:pb-4 text-center text-[10px] uppercase tracking-[0.28em] text-[#F5EFE4]"
       >
         Cuộn xuống để xem album ảnh &amp; gửi lời chúc
       </motion.div>
