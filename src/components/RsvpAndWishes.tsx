@@ -89,8 +89,9 @@ export function RsvpAndWishes({
           <h2 className="font-serif-display text-4xl sm:text-5xl font-normal text-[#F5EFE4]">
             Gửi lời nhắn
           </h2>
-          <p className="mt-3 font-serif-display italic text-base sm:text-lg text-[#F5EFE4]/75">
-            Lưu lại những lời chúc tốt đẹp dành cho Kim Anh &amp; Thành Đạt
+          <p className="mt-3 font-serif-display italic text-base sm:text-lg text-[#F5EFE4]/85">
+            Lưu lại những lời chúc tốt đẹp dành cho{" "}
+            <span className="whitespace-nowrap">Kim Anh &amp; Thành Đạt</span>
           </p>
         </motion.div>
 
@@ -106,7 +107,7 @@ export function RsvpAndWishes({
 
           <form onSubmit={handleWishSubmit} className="relative z-10 space-y-6">
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.24em] text-[#F5EFE4]/65 mb-2">
+              <label className="block text-[11px] uppercase tracking-[0.24em] text-white mb-2">
                 Tên của bạn
               </label>
               <input
@@ -115,12 +116,12 @@ export function RsvpAndWishes({
                 value={wishName}
                 onChange={(e) => setWishName(e.target.value)}
                 placeholder="Tên hoặc biệt danh"
-                className="w-full border-b border-[#F5EFE4]/25 bg-transparent py-3 text-base text-[#FAF6EC] placeholder:text-[#F5EFE4]/35 focus:border-[#F5EFE4]/75 focus:outline-none transition-colors"
+                className="w-full border-b border-[#F5EFE4]/35 bg-transparent py-3 text-base text-white placeholder:text-white/50 focus:border-white focus:outline-none transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.24em] text-[#F5EFE4]/65 mb-2">
+              <label className="block text-[11px] uppercase tracking-[0.24em] text-white mb-2">
                 Lời chúc
               </label>
               <textarea
@@ -129,7 +130,7 @@ export function RsvpAndWishes({
                 value={wishMessage}
                 onChange={(e) => setWishMessage(e.target.value)}
                 placeholder="Gửi vài lời chúc tốt đẹp đến cô dâu & chú rể..."
-                className="w-full border-b border-[#F5EFE4]/25 bg-transparent py-3 text-sm text-[#FAF6EC] placeholder:text-[#F5EFE4]/35 focus:border-[#F5EFE4]/75 focus:outline-none transition-colors resize-none"
+                className="w-full border-b border-[#F5EFE4]/35 bg-transparent py-3 text-sm text-white placeholder:text-white/50 focus:border-white focus:outline-none transition-colors resize-none"
               />
             </div>
 

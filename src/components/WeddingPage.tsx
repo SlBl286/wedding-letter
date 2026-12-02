@@ -10,7 +10,7 @@ import { RsvpAndWishes } from "./RsvpAndWishes";
 import { WeddingAlbum } from "./WeddingAlbum";
 import type { InvitationRecord } from "@/lib/db";
 
-const YOUTUBE_VIDEO_ID = "uV_5eEvamoQ";
+const YOUTUBE_VIDEO_ID = "UMYhTHf4taQ";
 
 interface YTPlayer {
   playVideo: () => void;
@@ -282,7 +282,7 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
 
       {/* MINIMAL VINTAGE FOOTER */}
       <footer className="relative z-10 border-t border-[#F5EFE4]/12 py-14 sm:py-16 px-6 text-center bg-[#270B0F]/65">
-        <p className="font-script text-4xl sm:text-5xl font-normal text-[#F5EFE4]/90">
+        <p className="font-script text-3xl sm:text-5xl font-normal text-[#F5EFE4]/90 whitespace-nowrap">
           Kim Anh &amp; Thành Đạt
         </p>
         <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-[#F5EFE4]/55">
