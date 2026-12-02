@@ -1,7 +1,7 @@
-FROM node:22-alpine AS base
+FROM node:22-slim AS base
 
 # Install Bun for package management and fast production runtime (bun:sqlite)
-COPY --from=oven/bun:1.2.19-alpine /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=oven/bun:1.2.19-slim /usr/local/bin/bun /usr/local/bin/bun
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ RUN bun install --frozen-lockfile
 # Copy source and build Next.js
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npx next build
+RUN ./node_modules/.bin/next build
 
 # Ensure SQLite data directory exists
 RUN mkdir -p /app/data
