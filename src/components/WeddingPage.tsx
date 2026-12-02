@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Music, VolumeX, X } from "lucide-react";
 import { EnvelopeIntro } from "./EnvelopeIntro";
+import { FamilyInfoSection } from "./FamilyInfoSection";
 import { PhotoboothHero } from "./PhotoboothHero";
 import { RsvpAndWishes } from "./RsvpAndWishes";
 import { WeddingAlbum } from "./WeddingAlbum";
@@ -120,6 +121,9 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
       <main id="top">
         {/* EAST ASIAN PHOTOBOOTH & CONCEPT BOARD HERO */}
         <PhotoboothHero opened={opened} onPhotoClick={setLightboxSrc} />
+
+        {/* TWO FAMILIES INFORMATION */}
+        <FamilyInfoSection />
 
         {/* EAST ASIAN BURGUNDY CONCEPT BOARD GALLERY */}
         <section

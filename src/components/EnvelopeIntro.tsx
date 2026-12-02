@@ -184,7 +184,7 @@ export function EnvelopeIntro({
                 src="/images/Kim Anh (1).gif"
                 alt="Hai chú mèo nâng chữ Song Hỷ"
                 draggable={false}
-                className="h-full w-full object-cover sm:object-contain mix-blend-multiply sm:[mask-image:linear-gradient(to_right,transparent_0%,black_14%,black_86%,transparent_100%)]"
+                className="h-full w-full object-cover sm:w-auto sm:max-w-full sm:object-contain brightness-[1.09] contrast-[1.05] mix-blend-multiply sm:[mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_88%,transparent_100%)]"
               />
             </motion.div>
 
@@ -283,7 +283,7 @@ export function EnvelopeIntro({
                 <p className="font-amoresa text-[3.375rem] sm:text-[4.125rem] md:text-[5rem] leading-[1.06] text-[#FAF8F4] drop-shadow-[0_3px_12px_rgba(20,2,5,0.7)]">
                   Kim Anh
                   <span className="block text-[2.125rem] sm:text-[2.625rem] my-1">&amp;</span>
-                  Đạt
+                  Thành Đạt
                 </p>
               </motion.div>
             </div>
@@ -340,15 +340,15 @@ export function EnvelopeIntro({
                   <HeartSongHyEmblem />
 
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-visible">
-                    <p className="font-blasta text-[4.75rem] sm:text-[6.5rem] md:text-[8rem] lg:text-[9rem] leading-[0.9] text-[#FAF6EE] -translate-x-7 sm:-translate-x-12 md:-translate-x-16 -translate-y-2 sm:-translate-y-4 drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)] whitespace-nowrap">
-                      Kim anh
+                    <p className="font-blasta text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] leading-[0.9] text-[#FAF6EE] -translate-x-6 sm:-translate-x-10 md:-translate-x-14 -translate-y-2 sm:-translate-y-4 drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)] whitespace-nowrap">
+                      Kim Anh
                     </p>
-                    <div className="-mt-1 sm:-mt-2 flex items-baseline gap-3 sm:gap-5 translate-x-8 sm:translate-x-14 md:translate-x-18 whitespace-nowrap">
-                      <span className="font-blasta text-[2.25rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.25rem] leading-none text-[#FAF6EE]/95">
-                        and
+                    <div className="-mt-1 sm:-mt-2 flex items-baseline gap-2.5 sm:gap-4 translate-x-4 sm:translate-x-8 md:translate-x-10 whitespace-nowrap">
+                      <span className="font-blasta text-[2rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.75rem] leading-none text-[#FAF6EE]/95">
+                        và
                       </span>
-                      <span className="font-blasta text-[4.75rem] sm:text-[6.5rem] md:text-[8rem] lg:text-[9rem] leading-[0.9] text-[#FAF6EE] drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)]">
-                        Dat
+                      <span className="font-blasta text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] leading-[0.9] text-[#FAF6EE] drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)]">
+                        Thành Đạt
                       </span>
                     </div>
                   </div>

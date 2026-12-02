@@ -102,22 +102,26 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                 </p>
                 <div className="grid flex-1 grid-cols-2 grid-rows-2 gap-1.5">
                   <div
-                    onClick={() => onPhotoClick("/images/ring.jpg")}
+                    onClick={() =>
+                      onPhotoClick("/images/portraits/HAJJ8954(1) copy.webp")
+                    }
                     className="overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/ring.jpg"
-                      alt="Nhẫn cưới"
+                      src="/images/portraits/HAJJ8954(1) copy.webp"
+                      alt="Khoảnh khắc bên nhau"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.05]"
                     />
                   </div>
                   <div
-                    onClick={() => onPhotoClick("/images/walk.jpg")}
+                    onClick={() =>
+                      onPhotoClick("/images/portraits/HAJJ9209(1) copy.webp")
+                    }
                     className="overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/walk.jpg"
-                      alt="Dạo bước"
+                      src="/images/portraits/HAJJ9209(1) copy.webp"
+                      alt="Tình yêu"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.05]"
                     />
                   </div>
@@ -201,12 +205,12 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
               {/* Right 6 cols: large portrait */}
               <div
                 onClick={() =>
-                  onPhotoClick("/images/portraits/HAJJ9156(1) copy.jpg")
+                  onPhotoClick("/images/portraits/HAJJ9209(1) copy.webp")
                 }
                 className="col-span-6 h-full overflow-hidden bg-[#2A1B18] cursor-zoom-in"
               >
                 <img
-                  src="/images/portraits/HAJJ9156(1) copy.jpg"
+                  src="/images/portraits/HAJJ9209(1) copy.webp"
                   alt="Nụ cười rạng rỡ"
                   className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                 />
@@ -226,13 +230,15 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
               {/* Left 5 cols: JUST US photo + mini portrait */}
               <div className="col-span-5 flex flex-col gap-1.5 h-full">
                 <div
-                  onClick={() => onPhotoClick("/images/ring.jpg")}
+                  onClick={() =>
+                    onPhotoClick("/images/landscapes/backnwhite.webp")
+                  }
                   className="relative flex-1 overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                 >
                   <img
-                    src="/images/ring.jpg"
+                    src="/images/landscapes/backnwhite.webp"
                     alt="Just Us"
-                    className="h-full w-full object-cover grayscale-[0.25] transition-transform duration-500 hover:scale-[1.04]"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
                   />
                   <span className="pointer-events-none absolute inset-x-0 bottom-1.5 text-center font-serif-display text-[9px] sm:text-[10px] tracking-[0.26em] text-white/95 drop-shadow">
                     JUST US
@@ -240,11 +246,13 @@ export function WeddingAlbum({ onPhotoClick }: WeddingAlbumProps) {
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 h-14 sm:h-16">
                   <div
-                    onClick={() => onPhotoClick("/images/hero.jpg")}
+                    onClick={() =>
+                      onPhotoClick("/images/portraits/HAJJ8954(1) copy.webp")
+                    }
                     className="overflow-hidden bg-[#2A1B18] cursor-zoom-in"
                   >
                     <img
-                      src="/images/hero.jpg"
+                      src="/images/portraits/HAJJ8954(1) copy.webp"
                       alt="Kim Anh & Thành Đạt"
                       className="h-full w-full object-cover"
                     />
