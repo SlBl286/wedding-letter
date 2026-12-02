@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-}
+        - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://kantad.online}
     container_name: wedding-letter
     restart: unless-stopped
     environment:
