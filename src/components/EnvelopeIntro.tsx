@@ -11,7 +11,54 @@ interface EnvelopeIntroProps {
   guestName?: string;
 }
 
-type IntroStage = "closed" | "cats" | "title";
+type IntroStage = "closed" | "cats" | "title" | "photobooth";
+
+const PHOTOBOOTH_PHOTOS = [
+  {
+    src: "/images/portraits/HAJJ9224 copy.jpg",
+    alt: "Kim Anh & Thành Đạt 1",
+  },
+  {
+    src: "/images/portraits/HAJJ9156(1) copy.jpg",
+    alt: "Kim Anh & Thành Đạt 2",
+  },
+  {
+    src: "/images/portraits/HAJJ8884 copy.jpg",
+    alt: "Kim Anh & Thành Đạt 3",
+  },
+];
+
+function FilmSprockets() {
+  return (
+    <div className="flex flex-col justify-between py-1">
+      {Array.from({ length: 14 }).map((_, i) => (
+        <span
+          key={i}
+          className="block h-1.5 w-1 rounded-[1px] bg-[#5B151B]/85"
+        />
+      ))}
+    </div>
+  );
+}
+
+function PrintingFilmStrip() {
+  return (
+    <div className="flex gap-1 bg-[#FAF6EC] px-1.5 py-2 shadow-[0_18px_36px_rgba(12,2,4,0.55)]">
+      <FilmSprockets />
+      <div className="flex flex-col gap-1.5 w-20 sm:w-24">
+        {PHOTOBOOTH_PHOTOS.map((photo) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            className="h-16 sm:h-20 w-full object-cover"
+          />
+        ))}
+      </div>
+      <FilmSprockets />
+    </div>
+  );
+}
 
 const EASE_LUXURY: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -146,8 +193,15 @@ export function EnvelopeIntro({
 
     if (stage === "title") {
       const timer = window.setTimeout(() => {
-        onOpen();
+        setStage("photobooth");
       }, 3600);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (stage === "photobooth") {
+      const timer = window.setTimeout(() => {
+        onOpen();
+      }, 4600);
       return () => window.clearTimeout(timer);
     }
   }, [stage, isOpen, onOpen]);
@@ -158,6 +212,8 @@ export function EnvelopeIntro({
       setStage("cats");
     } else if (stage === "cats") {
       setStage("title");
+    } else if (stage === "title") {
+      setStage("photobooth");
     } else {
       onOpen();
     }
@@ -408,6 +464,92 @@ export function EnvelopeIntro({
                     Thứ Năm · Vĩnh Phúc
                   </p>
                 </motion.div>
+              </motion.div>
+            )}
+
+            {/* ========================================================== */}
+            {/* STAGE 4: Photobooth Photo-Strip Printing Intro             */}
+            {/* ========================================================== */}
+            {stage === "photobooth" && (
+              <motion.div
+                key="stage-photobooth"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: 0.65, ease: EASE_LUXURY },
+                }}
+                transition={{ duration: 0.75, ease: EASE_LUXURY }}
+                className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#4A1118] px-6 text-[#F5EFE4]"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: "url('/images/concept/background.webp')" }}
+                />
+
+                <motion.div
+                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.8, ease: EASE_LUXURY }}
+                  className="relative z-10 w-64 sm:w-72 bg-[#410E13] p-3.5 sm:p-4 shadow-[0_26px_54px_-14px_rgba(15,2,4,0.75)] border border-[#D9C3A3]/30 will-change-transform"
+                >
+                  <div className="relative z-20 mx-auto mb-1.5 flex flex-col items-center">
+                    <span className="mb-1 text-[10px] tracking-[0.28em] text-[#D9C3A3]/85">
+                      囍 · K &amp; Đ · 囍
+                    </span>
+                    <div className="h-2.5 w-full bg-[#2B080B] shadow-sm flex items-center justify-center">
+                      <div className="h-1 w-24 sm:w-28 rounded-full bg-[#120203]" />
+                    </div>
+                  </div>
+
+                  <div
+                    className="relative h-80 sm:h-88 w-full overflow-hidden flex flex-col items-center justify-between"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #240609 0%, #380C11 48%, #471117 100%)",
+                      boxShadow: "inset 0 12px 24px rgba(10, 1, 2, 0.75)",
+                    }}
+                  >
+                    <motion.div
+                      initial={{ y: -150, clipPath: "inset(0 0 100% 0)" }}
+                      animate={{
+                        y: [-150, 6, 16],
+                        clipPath: [
+                          "inset(0 0 100% 0)",
+                          "inset(0 0 0% 0)",
+                          "inset(0 0 0% 0)",
+                        ],
+                      }}
+                      transition={{
+                        duration: 4.0,
+                        delay: 0.35,
+                        times: [0, 0.72, 1],
+                        ease: EASE_LUXURY,
+                      }}
+                      className="relative z-10 mt-1"
+                    >
+                      <PrintingFilmStrip />
+                    </motion.div>
+
+                    <div
+                      className="relative h-10 w-full shrink-0"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(45deg, #EAE3D2 25%, transparent 25%), linear-gradient(-45deg, #EAE3D2 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #EAE3D2 75%), linear-gradient(-45deg, transparent 75%, #EAE3D2 75%)",
+                        backgroundSize: "22px 22px",
+                        backgroundPosition: "0 0, 0 11px, 11px -11px, -11px 0px",
+                        backgroundColor: "#410E13",
+                        transform: "perspective(180px) rotateX(45deg)",
+                        transformOrigin: "bottom",
+                      }}
+                    />
+                  </div>
+                </motion.div>
+
+                <p className="relative z-10 mt-6 text-[10px] uppercase tracking-[0.28em] text-[#F5EFE4]/65">
+                  Chạm để xem thiệp
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
