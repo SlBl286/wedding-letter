@@ -60,49 +60,13 @@ function CreamPlumClusterBottomRight() {
 
 function HeartSongHyEmblem() {
   return (
-    <svg
-      viewBox="0 0 260 240"
+    <img
+      src="/images/heart.webp"
+      alt=""
       aria-hidden="true"
-      className="pointer-events-none h-[290px] w-[315px] sm:h-[380px] sm:w-[415px] md:h-[440px] md:w-[480px] lg:h-[480px] lg:w-[520px] opacity-90"
-    >
-      <defs>
-        <clipPath id="heart-song-hy-clip">
-          <path d="M 130 226 C 130 226, 16 154, 16 74 C 16 32, 48 10, 82 10 C 106 10, 122 24, 130 38 C 138 24, 154 10, 178 10 C 212 10, 244 32, 244 74 C 244 154, 130 226, 130 226 Z" />
-        </clipPath>
-      </defs>
-      {/* Double Happiness (囍) sculpted inside heart silhouette */}
-      <g clipPath="url(#heart-song-hy-clip)" fill="#84303B">
-        {/* Left & Right vertical pillars */}
-        <rect x="64" y="6" width="22" height="224" />
-        <rect x="174" y="6" width="22" height="224" />
-        {/* Top crossbars */}
-        <rect x="20" y="24" width="96" height="20" />
-        <rect x="144" y="24" width="96" height="20" />
-        {/* Second crossbars */}
-        <rect x="28" y="60" width="88" height="18" />
-        <rect x="144" y="60" width="88" height="18" />
-        {/* Middle bridge */}
-        <rect x="12" y="94" width="236" height="20" />
-        {/* Upper mouth squares (口) */}
-        <path
-          fillRule="evenodd"
-          d="M 28 126 H 116 V 162 H 28 Z M 48 138 V 150 H 96 V 138 Z"
-        />
-        <path
-          fillRule="evenodd"
-          d="M 144 126 H 232 V 162 H 144 Z M 164 138 V 150 H 212 V 138 Z"
-        />
-        {/* Lower mouth squares (口) */}
-        <path
-          fillRule="evenodd"
-          d="M 28 174 H 116 V 222 H 28 Z M 48 188 V 208 H 96 V 188 Z"
-        />
-        <path
-          fillRule="evenodd"
-          d="M 144 174 H 232 V 222 H 144 Z M 164 188 V 208 H 212 V 188 Z"
-        />
-      </g>
-    </svg>
+      draggable={false}
+      className="pointer-events-none h-[390px] sm:h-[500px] md:h-[580px] lg:h-[640px] w-auto object-contain opacity-90 select-none"
+    />
   );
 }
 
@@ -315,18 +279,22 @@ export function EnvelopeIntro({
                   transition: { duration: 0.7, ease: EASE_LUXURY },
                 }}
                 transition={{ duration: 0.95, ease: EASE_LUXURY }}
-                className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#5C1A22] px-6 text-[#FAF6EE]"
+                className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#731925] px-6 text-[#FAF6EE]"
               >
-                {/* Rich textured paper grain & soft radial vignette */}
+                {/* Red paper texture multiplied over deep crimson base */}
                 <div
-                  className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
-                  style={{ backgroundImage: GRAIN_BACKGROUND_IMAGE }}
+                  className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-85 mix-blend-multiply"
+                  style={{ backgroundImage: "url('/images/red-bg.webp')" }}
+                />
+                {/* Deep crimson tint & soft radial vignette */}
+                <div
+                  className="pointer-events-none absolute inset-0 bg-[#4A0D15]/30"
                 />
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "radial-gradient(circle at 50% 48%, rgba(120, 36, 46, 0.25) 0%, rgba(56, 12, 18, 0.45) 100%)",
+                      "radial-gradient(circle at 50% 48%, rgba(120, 22, 34, 0.12) 0%, rgba(40, 6, 10, 0.45) 100%)",
                   }}
                 />
 
@@ -339,15 +307,15 @@ export function EnvelopeIntro({
                 >
                   <HeartSongHyEmblem />
 
-                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-visible">
-                    <p className="font-blasta text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] leading-[0.9] text-[#FAF6EE] -translate-x-6 sm:-translate-x-10 md:-translate-x-14 -translate-y-2 sm:-translate-y-4 drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)] whitespace-nowrap">
+                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center -translate-y-4 sm:-translate-y-6 overflow-visible">
+                    <p className="font-blasta text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] leading-[1.06] text-[#FAF6EE] -translate-x-6 sm:-translate-x-10 md:-translate-x-14 drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)] whitespace-nowrap">
                       Kim Anh
                     </p>
-                    <div className="-mt-1 sm:-mt-2 flex items-baseline gap-2.5 sm:gap-4 translate-x-4 sm:translate-x-8 md:translate-x-10 whitespace-nowrap">
+                    <div className="mt-2 sm:mt-3.5 md:mt-4 flex items-baseline gap-3.5 sm:gap-5 translate-x-4 sm:translate-x-8 md:translate-x-10 whitespace-nowrap">
                       <span className="font-blasta text-[2rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.75rem] leading-none text-[#FAF6EE]/95">
                         và
                       </span>
-                      <span className="font-blasta text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] leading-[0.9] text-[#FAF6EE] drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)]">
+                      <span className="font-blasta text-[4rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8rem] leading-[1.06] text-[#FAF6EE] drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)]">
                         Thành Đạt
                       </span>
                     </div>
@@ -359,7 +327,7 @@ export function EnvelopeIntro({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.9, delay: 0.45, ease: EASE_LUXURY }}
-                  className="relative z-10 mt-6 sm:mt-8 text-center"
+                  className="relative z-10 -mt-2 sm:-mt-4 text-center"
                 >
                   <p className="text-xs sm:text-sm uppercase tracking-[0.34em] text-[#FAF6EE]/90">
                     11:00 · 24 · 12 · 2026
