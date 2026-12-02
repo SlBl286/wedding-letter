@@ -47,6 +47,14 @@
   font-family: var(--font-script), cursive;
 }
 
+.font-amoresa {
+  font-family: "Amoresa", var(--font-great-vibes), var(--font-script), cursive;
+}
+
+.font-blasta {
+  font-family: "Blasta Script", var(--font-monsieur), var(--font-script), var(--font-alex-brush), cursive;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

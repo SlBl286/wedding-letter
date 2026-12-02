@@ -11,345 +11,97 @@ interface EnvelopeIntroProps {
   guestName?: string;
 }
 
-type IntroStage = "closed" | "opened";
+type IntroStage = "closed" | "cats" | "title";
 
 const EASE_LUXURY: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const GRAIN_BACKGROUND_IMAGE =
   "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-const FAN_PLEAT_COUNT = 22;
-const FAN_START_DEG = -82;
-const FAN_END_DEG = 82;
-const FAN_PIVOT_X = 22;
-const FAN_PIVOT_Y = 180;
-const FAN_OUTER_R = 176;
-const FAN_INNER_R = 30;
-
-function degToRad(deg: number) {
-  return (deg * Math.PI) / 180;
+function LaceBambooFan({ side }: { side: "left" | "right" }) {
+  return (
+    <div className="relative flex h-[86svh] w-[49svh] sm:h-[82svh] sm:w-[46.5svh] md:h-[78svh] md:w-[44svh] max-h-[760px] max-w-[430px] items-center justify-center">
+      <img
+        src="/images/lace-fan.webp"
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className={`h-[49svh] w-[86svh] sm:h-[46.5svh] sm:w-[82svh] md:h-[44svh] md:w-[78svh] max-h-[430px] max-w-[760px] shrink-0 object-contain drop-shadow-[0_18px_36px_rgba(38,4,10,0.42)] ${
+          side === "left" ? "rotate-90" : "-rotate-90 -scale-x-100"
+        }`}
+      />
+    </div>
+  );
 }
 
-function polarPoint(cx: number, cy: number, r: number, deg: number) {
-  const rad = degToRad(deg);
-  return {
-    x: +(cx + r * Math.cos(rad)).toFixed(2),
-    y: +(cy + r * Math.sin(rad)).toFixed(2),
-  };
+function CreamPlumBranchTopLeft() {
+  return (
+    <img
+      src="/images/plum-branch.webp"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className="pointer-events-none h-44 w-auto sm:h-56 md:h-64 object-contain drop-shadow-[0_10px_18px_rgba(24,6,8,0.42)]"
+    />
+  );
 }
 
-const FAN_PLEATS = Array.from({ length: FAN_PLEAT_COUNT }, (_, i) => {
-  const step = (FAN_END_DEG - FAN_START_DEG) / FAN_PLEAT_COUNT;
-  const a0 = FAN_START_DEG + i * step;
-  const a1 = a0 + step;
-
-  const p0Out = polarPoint(FAN_PIVOT_X, FAN_PIVOT_Y, FAN_OUTER_R, a0);
-  const p1Out = polarPoint(FAN_PIVOT_X, FAN_PIVOT_Y, FAN_OUTER_R, a1);
-  const p1In = polarPoint(FAN_PIVOT_X, FAN_PIVOT_Y, FAN_INNER_R, a1);
-  const p0In = polarPoint(FAN_PIVOT_X, FAN_PIVOT_Y, FAN_INNER_R, a0);
-
-  const d = `M ${p0In.x} ${p0In.y} L ${p0Out.x} ${p0Out.y} A ${FAN_OUTER_R} ${FAN_OUTER_R} 0 0 1 ${p1Out.x} ${p1Out.y} L ${p1In.x} ${p1In.y} A ${FAN_INNER_R} ${FAN_INNER_R} 0 0 0 ${p0In.x} ${p0In.y} Z`;
-  const ribEnd = polarPoint(FAN_PIVOT_X, FAN_PIVOT_Y, FAN_INNER_R + 28, a0);
-
-  return {
-    index: i,
-    d,
-    ribEnd,
-    isEven: i % 2 === 0,
-  };
-});
-
-function FoldingFan({
-  side,
-  className = "",
-}: {
-  side: "left" | "right";
-  className?: string;
-}) {
-  const topGuard = polarPoint(
-    FAN_PIVOT_X,
-    FAN_PIVOT_Y,
-    FAN_OUTER_R + 2,
-    FAN_START_DEG
+function CreamPlumClusterBottomRight() {
+  return (
+    <img
+      src="/images/plum-cluster.webp"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className="pointer-events-none h-44 w-auto sm:h-56 md:h-64 object-contain drop-shadow-[0_10px_18px_rgba(24,6,8,0.42)]"
+    />
   );
-  const bottomGuard = polarPoint(
-    FAN_PIVOT_X,
-    FAN_PIVOT_Y,
-    FAN_OUTER_R + 2,
-    FAN_END_DEG
-  );
+}
 
+function HeartSongHyEmblem() {
   return (
     <svg
-      viewBox="0 0 212 360"
+      viewBox="0 0 260 240"
       aria-hidden="true"
-      className={`overflow-visible drop-shadow-[0_20px_30px_rgba(32,6,10,0.48)] ${
-        side === "right" ? "-scale-x-100" : ""
-      } ${className}`}
+      className="pointer-events-none h-[290px] w-[315px] sm:h-[380px] sm:w-[415px] md:h-[440px] md:w-[480px] lg:h-[480px] lg:w-[520px] opacity-90"
     >
       <defs>
-        <radialGradient
-          id={`fan-silk-light-${side}`}
-          cx="12%"
-          cy="50%"
-          r="90%"
-        >
-          <stop offset="0%" stopColor="#2D070C" />
-          <stop offset="28%" stopColor="#58111A" />
-          <stop offset="72%" stopColor="#6C1823" />
-          <stop offset="100%" stopColor="#4F0E17" />
-        </radialGradient>
-        <radialGradient
-          id={`fan-silk-dark-${side}`}
-          cx="12%"
-          cy="50%"
-          r="90%"
-        >
-          <stop offset="0%" stopColor="#1D0306" />
-          <stop offset="30%" stopColor="#3B080F" />
-          <stop offset="75%" stopColor="#4B0D15" />
-          <stop offset="100%" stopColor="#35070D" />
-        </radialGradient>
-        <linearGradient
-          id={`fan-wood-${side}`}
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="0%"
-        >
-          <stop offset="0%" stopColor="#2B060B" />
-          <stop offset="50%" stopColor="#4B1018" />
-          <stop offset="100%" stopColor="#2A050A" />
-        </linearGradient>
+        <clipPath id="heart-song-hy-clip">
+          <path d="M 130 226 C 130 226, 16 154, 16 74 C 16 32, 48 10, 82 10 C 106 10, 122 24, 130 38 C 138 24, 154 10, 178 10 C 212 10, 244 32, 244 74 C 244 154, 130 226, 130 226 Z" />
+        </clipPath>
       </defs>
-
-      {/* Pleated silk body */}
-      <g>
-        {FAN_PLEATS.map((pleat) => (
-          <path
-            key={pleat.index}
-            d={pleat.d}
-            fill={
-              pleat.isEven
-                ? `url(#fan-silk-light-${side})`
-                : `url(#fan-silk-dark-${side})`
-            }
-            stroke="rgba(28, 4, 7, 0.45)"
-            strokeWidth="0.6"
-          />
-        ))}
-      </g>
-
-      {/* Subtle outer silk rim highlight */}
-      <path
-        d={`M ${topGuard.x} ${topGuard.y} A ${FAN_OUTER_R} ${FAN_OUTER_R} 0 0 1 ${bottomGuard.x} ${bottomGuard.y}`}
-        fill="none"
-        stroke="rgba(245, 224, 210, 0.16)"
-        strokeWidth="1.2"
-      />
-
-      {/* Converging inner bamboo/lacquer ribs */}
-      <g>
-        {FAN_PLEATS.map((pleat) => (
-          <line
-            key={`rib-${pleat.index}`}
-            x1={FAN_PIVOT_X}
-            y1={FAN_PIVOT_Y}
-            x2={pleat.ribEnd.x}
-            y2={pleat.ribEnd.y}
-            stroke="#240509"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            opacity="0.88"
-          />
-        ))}
-      </g>
-
-      {/* Outer guard sticks */}
-      <line
-        x1={FAN_PIVOT_X}
-        y1={FAN_PIVOT_Y}
-        x2={topGuard.x}
-        y2={topGuard.y}
-        stroke={`url(#fan-wood-${side})`}
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
-      <line
-        x1={FAN_PIVOT_X}
-        y1={FAN_PIVOT_Y}
-        x2={bottomGuard.x}
-        y2={bottomGuard.y}
-        stroke={`url(#fan-wood-${side})`}
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
-
-      {/* Pivot rivet & knob */}
-      <circle
-        cx={FAN_PIVOT_X - 3}
-        cy={FAN_PIVOT_Y}
-        r="8.5"
-        fill="#3A0B12"
-        stroke="#1E0307"
-        strokeWidth="1.5"
-      />
-      <circle cx={FAN_PIVOT_X - 3} cy={FAN_PIVOT_Y} r="3.2" fill="#7D2935" />
-    </svg>
-  );
-}
-
-function BlossomCluster({
-  cx,
-  cy,
-  r,
-}: {
-  cx: number;
-  cy: number;
-  r: number;
-}) {
-  return (
-    <g transform={`translate(${cx}, ${cy})`}>
-      {[0, 72, 144, 216, 288].map((angle) => (
-        <ellipse
-          key={angle}
-          cx={0}
-          cy={-r * 0.56}
-          rx={r * 0.44}
-          ry={r * 0.58}
-          fill="#DF9FA6"
-          stroke="#8E3B46"
-          strokeWidth="0.7"
-          opacity="0.92"
-          transform={`rotate(${angle})`}
+      {/* Double Happiness (囍) sculpted inside heart silhouette */}
+      <g clipPath="url(#heart-song-hy-clip)" fill="#84303B">
+        {/* Left & Right vertical pillars */}
+        <rect x="64" y="6" width="22" height="224" />
+        <rect x="174" y="6" width="22" height="224" />
+        {/* Top crossbars */}
+        <rect x="20" y="24" width="96" height="20" />
+        <rect x="144" y="24" width="96" height="20" />
+        {/* Second crossbars */}
+        <rect x="28" y="60" width="88" height="18" />
+        <rect x="144" y="60" width="88" height="18" />
+        {/* Middle bridge */}
+        <rect x="12" y="94" width="236" height="20" />
+        {/* Upper mouth squares (口) */}
+        <path
+          fillRule="evenodd"
+          d="M 28 126 H 116 V 162 H 28 Z M 48 138 V 150 H 96 V 138 Z"
         />
-      ))}
-      <circle cx={0} cy={0} r={r * 0.26} fill="#6F1D28" />
-    </g>
-  );
-}
-
-function FloralCorner({
-  position,
-}: {
-  position: "top-left" | "top-right" | "bottom-left" | "bottom-right";
-}) {
-  const transformClass =
-    position === "top-left"
-      ? "left-0 top-0"
-      : position === "top-right"
-      ? "right-0 top-0 -scale-x-100"
-      : position === "bottom-left"
-      ? "left-0 bottom-0 -scale-y-100"
-      : "right-0 bottom-0 -scale-x-100 -scale-y-100";
-
-  return (
-    <svg
-      viewBox="0 0 240 200"
-      aria-hidden="true"
-      className={`pointer-events-none absolute z-10 h-32 w-40 sm:h-48 sm:w-56 md:h-56 md:w-64 opacity-90 ${transformClass}`}
-    >
-      {/* Main sweeping branch */}
-      <path
-        d="M -10 86 Q 52 68 104 44 T 192 14"
-        fill="none"
-        stroke="#6B2E36"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      {/* Secondary twigs */}
-      <path
-        d="M 56 64 Q 76 88 102 96"
-        fill="none"
-        stroke="#6B2E36"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M 118 38 Q 140 54 156 72"
-        fill="none"
-        stroke="#6B2E36"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M 24 76 Q 34 46 54 30"
-        fill="none"
-        stroke="#6B2E36"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-      {/* Subtle leaves */}
-      <ellipse
-        cx={72}
-        cy={50}
-        rx={6}
-        ry={2.6}
-        fill="#7E8D68"
-        opacity="0.7"
-        transform="rotate(-28 72 50)"
-      />
-      <ellipse
-        cx={144}
-        cy={48}
-        rx={5.5}
-        ry={2.4}
-        fill="#7E8D68"
-        opacity="0.65"
-        transform="rotate(35 144 48)"
-      />
-      {/* Blossoms & buds */}
-      <BlossomCluster cx={98} cy={43} r={10.5} />
-      <BlossomCluster cx={142} cy={26} r={8.5} />
-      <BlossomCluster cx={188} cy={16} r={6.5} />
-      <BlossomCluster cx={102} cy={96} r={8.5} />
-      <BlossomCluster cx={156} cy={72} r={7.5} />
-      <BlossomCluster cx={54} cy={30} r={8} />
-      <BlossomCluster cx={38} cy={72} r={7} />
-      <circle cx={120} cy={18} r={3.2} fill="#C97C84" />
-      <circle cx={170} cy={44} r={3} fill="#C97C84" />
-    </svg>
-  );
-}
-
-function OrnateArchFrame() {
-  return (
-    <svg
-      viewBox="0 0 240 300"
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_6px_18px_rgba(76,23,32,0.12)]"
-    >
-      {/* Outer cusped East-Asian arch */}
-      <path
-        d="M 14 286 L 14 88 Q 14 56 46 50 Q 64 46 78 28 Q 98 8 120 8 Q 142 8 162 28 Q 176 46 194 50 Q 226 56 226 88 L 226 286 Z"
-        fill="#FAF6EC"
-        fillOpacity="0.88"
-        stroke="#7B2834"
-        strokeOpacity="0.72"
-        strokeWidth="1.8"
-      />
-      {/* Inner hairline border */}
-      <path
-        d="M 21 279 L 21 91 Q 21 63 51 57 Q 69 53 83 35 Q 102 16 120 16 Q 138 16 157 35 Q 171 53 189 57 Q 219 63 219 91 L 219 279 Z"
-        fill="none"
-        stroke="#7B2834"
-        strokeOpacity="0.45"
-        strokeWidth="1"
-      />
-      {/* Decorative blossom sprig wrapping bottom of arch */}
-      <path
-        d="M 26 270 Q 70 258 112 276 Q 152 290 198 266"
-        fill="none"
-        stroke="#6B2E36"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        opacity="0.8"
-      />
-      <BlossomCluster cx={58} cy={266} r={7.5} />
-      <BlossomCluster cx={116} cy={276} r={9} />
-      <BlossomCluster cx={174} cy={272} r={7} />
-      {/* Top-right accent blossom */}
-      <BlossomCluster cx={178} cy={48} r={6.5} />
+        <path
+          fillRule="evenodd"
+          d="M 144 126 H 232 V 162 H 144 Z M 164 138 V 150 H 212 V 138 Z"
+        />
+        {/* Lower mouth squares (口) */}
+        <path
+          fillRule="evenodd"
+          d="M 28 174 H 116 V 222 H 28 Z M 48 188 V 208 H 96 V 188 Z"
+        />
+        <path
+          fillRule="evenodd"
+          d="M 144 174 H 232 V 222 H 144 Z M 164 188 V 208 H 212 V 188 Z"
+        />
+      </g>
     </svg>
   );
 }
@@ -366,23 +118,33 @@ export function EnvelopeIntro({
   useEffect(() => {
     if (isOpen || stage === "closed") return;
 
-    const timer = window.setTimeout(() => {
-      onOpen();
-    }, 4500);
+    if (stage === "cats") {
+      const timer = window.setTimeout(() => {
+        setStage("title");
+      }, 3200);
+      return () => window.clearTimeout(timer);
+    }
 
-    return () => window.clearTimeout(timer);
+    if (stage === "title") {
+      const timer = window.setTimeout(() => {
+        onOpen();
+      }, 3600);
+      return () => window.clearTimeout(timer);
+    }
   }, [stage, isOpen, onOpen]);
 
   function handleOverlayClick() {
     if (stage === "closed") {
       onStart?.();
-      setStage("opened");
+      setStage("cats");
+    } else if (stage === "cats") {
+      setStage("title");
     } else {
       onOpen();
     }
   }
 
-  const fansOpened = stage === "opened";
+  const fansOpened = stage !== "closed";
 
   return (
     <AnimatePresence>
@@ -390,148 +152,225 @@ export function EnvelopeIntro({
         <motion.div
           key="fan-intro-overlay"
           onClick={handleOverlayClick}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden select-none bg-[#EAE3D2] px-4 cursor-pointer"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden select-none bg-[#F3F1EC] px-4 cursor-pointer"
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
             transition: { duration: 0.75, ease: EASE_LUXURY },
           }}
         >
-          {/* Vintage paper grain on cream backdrop */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.15] mix-blend-multiply"
-            style={{ backgroundImage: GRAIN_BACKGROUND_IMAGE }}
-          />
+          {/* ========================================================== */}
+          {/* STAGE 1 & 2: Fans & Song Hy Cats on Cream Paper            */}
+          {/* ========================================================== */}
+          <div className="relative flex h-full w-full items-center justify-center">
+            {/* Textured cream-white paper grain */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-multiply"
+              style={{ backgroundImage: GRAIN_BACKGROUND_IMAGE }}
+            />
 
-          {/* Subtle radial warm vignette */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 48%, rgba(250, 246, 236, 0.45) 0%, rgba(234, 227, 210, 0) 60%, rgba(106, 37, 48, 0.08) 100%)",
-            }}
-          />
-
-          {/* Outer Double Border Frame */}
-          <div className="pointer-events-none fixed inset-3 sm:inset-5 z-10 border border-[#7B2834]/25">
-            <div className="absolute inset-1.5 border border-[#7B2834]/15" />
-          </div>
-
-          {/* 4-Corner Floral Frame */}
-          <FloralCorner position="top-left" />
-          <FloralCorner position="top-right" />
-          <FloralCorner position="bottom-left" />
-          <FloralCorner position="bottom-right" />
-
-          {/* Top Header: Guest Salutation */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE_LUXURY }}
-            className="relative z-20 mb-2 sm:mb-4 text-center"
-          >
-            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-[#6A2530]/85">
-              · {salutation} ·
-            </p>
-            {guestName && (
-              <p className="mt-1 font-serif-display text-lg sm:text-2xl text-[#4C1720] font-normal tracking-[0.04em]">
-                {guestName}
-              </p>
-            )}
-          </motion.div>
-
-          {/* Center Stage: Two Overlapping Fans + Arched Plaque with Song Hy Cats */}
-          <div className="relative flex h-[280px] sm:h-[340px] md:h-[385px] w-full max-w-[700px] items-center justify-center">
-            {/* Revealed Center Plaque & 2 Cats GIF */}
+            {/* Revealed Center: Full-screen 2 Cats GIF (seamless background) */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.86 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={
                 fansOpened
                   ? { opacity: 1, scale: 1 }
-                  : { opacity: 0, scale: 0.86 }
+                  : { opacity: 0, scale: 0.96 }
               }
-              transition={{ duration: 0.85, delay: 0.22, ease: EASE_LUXURY }}
-              className="relative z-10 flex h-[245px] w-[196px] sm:h-[290px] sm:w-[232px] md:h-[325px] md:w-[260px] items-center justify-center p-5"
+              transition={{ duration: 0.85, delay: 0.2, ease: EASE_LUXURY }}
+              className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center bg-[#F3F1EC]"
             >
-              <OrnateArchFrame />
               <img
-                src="/images/song-hy-cats.gif"
+                src="/images/Kim Anh (1).gif"
                 alt="Hai chú mèo nâng chữ Song Hỷ"
                 draggable={false}
-                className="relative z-10 h-36 w-36 sm:h-44 sm:w-44 md:h-48 md:w-48 object-contain mix-blend-multiply -mt-2"
+                className="h-full w-full object-cover sm:object-contain mix-blend-multiply sm:[mask-image:linear-gradient(to_right,transparent_0%,black_14%,black_86%,transparent_100%)]"
               />
             </motion.div>
 
-            {/* Left Folding Fan: balanced overlap when closed, slides outward while rotating */}
+            {/* Top-Left Cream Plum Blossom Branch */}
             <motion.div
-              initial={{ x: "-20%", y: -6, rotate: 10, scale: 1 }}
               animate={
                 fansOpened
-                  ? { x: "-102%", y: 0, rotate: -8, scale: 0.96 }
-                  : { x: "-20%", y: -6, rotate: 10, scale: 1 }
+                  ? { x: -32, y: -22, opacity: 0.65 }
+                  : { x: 0, y: 0, opacity: 1 }
               }
-              transition={{ duration: 1.1, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute z-20 flex items-center justify-center"
+              transition={{ duration: 1.0, ease: EASE_LUXURY }}
+              className="pointer-events-none fixed -left-5 -top-5 sm:-left-7 sm:-top-7 z-40"
             >
-              <FoldingFan
-                side="left"
-                className="h-[250px] sm:h-[310px] md:h-[355px] w-auto"
-              />
+              <CreamPlumBranchTopLeft />
             </motion.div>
 
-            {/* Right Folding Fan: balanced overlap on top when closed, slides outward while rotating */}
+            {/* Bottom-Right Cream Plum Blossom Cluster */}
             <motion.div
-              initial={{ x: "20%", y: 6, rotate: -10, scale: 1 }}
               animate={
                 fansOpened
-                  ? { x: "102%", y: 0, rotate: 8, scale: 0.96 }
-                  : { x: "20%", y: 6, rotate: -10, scale: 1 }
+                  ? { x: 32, y: 22, opacity: 0.65 }
+                  : { x: 0, y: 0, opacity: 1 }
               }
-              transition={{ duration: 1.1, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute z-30 flex items-center justify-center"
+              transition={{ duration: 1.0, ease: EASE_LUXURY }}
+              className="pointer-events-none fixed -right-5 -bottom-5 sm:-right-7 sm:-bottom-7 z-40"
             >
-              <FoldingFan
-                side="right"
-                className="h-[250px] sm:h-[310px] md:h-[355px] w-auto"
+              <CreamPlumClusterBottomRight />
+            </motion.div>
+
+            {/* Guest Salutation (hidden once fans open) */}
+            {guestName && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={
+                  fansOpened ? { opacity: 0, y: -8 } : { opacity: 1, y: 0 }
+                }
+                transition={{ duration: 0.5, ease: EASE_LUXURY }}
+                className="pointer-events-none fixed top-5 inset-x-0 z-40 text-center"
+              >
+                <span className="inline-block rounded-full bg-[#FAF8F4]/90 px-4 py-1 text-[10px] sm:text-xs uppercase tracking-[0.26em] text-[#4C1720] shadow-sm border border-[#7B2834]/15">
+                  {salutation} · {guestName}
+                </span>
+              </motion.div>
+            )}
+
+            {/* CENTER STAGE: Real Lace & Bamboo Fans */}
+            <div className="relative flex h-full w-full max-w-[920px] items-center justify-center">
+
+              {/* Left Lace & Bamboo Fan */}
+              <motion.div
+                initial={{ x: "-38%", y: -8, rotate: 4, scale: 1.08 }}
+                animate={
+                  fansOpened
+                    ? { x: "-104%", y: 0, rotate: -12, scale: 0.82 }
+                    : { x: "-38%", y: -8, rotate: 4, scale: 1.08 }
+                }
+                transition={{ duration: 1.15, ease: EASE_LUXURY }}
+                className="pointer-events-none absolute z-20 flex items-center justify-center"
+              >
+                <LaceBambooFan side="left" />
+              </motion.div>
+
+              {/* Right Lace & Bamboo Fan (overlapping on top) */}
+              <motion.div
+                initial={{ x: "38%", y: 8, rotate: -4, scale: 1.08 }}
+                animate={
+                  fansOpened
+                    ? { x: "104%", y: 0, rotate: 12, scale: 0.82 }
+                    : { x: "38%", y: 8, rotate: -4, scale: 1.08 }
+                }
+                transition={{ duration: 1.15, ease: EASE_LUXURY }}
+                className="pointer-events-none absolute z-30 flex items-center justify-center"
+              >
+                <LaceBambooFan side="right" />
+              </motion.div>
+
+              {/* Dark moody overlay over closed fans (fades out when opened) */}
+              <motion.div
+                initial={{ opacity: 1 }}
+                animate={{ opacity: fansOpened ? 0 : 1 }}
+                transition={{ duration: 0.75, ease: EASE_LUXURY }}
+                className="pointer-events-none fixed inset-0 z-[32] bg-[#140306]/40"
               />
+
+              {/* Amoresa Script "Kim Anh & Đạt" overlaid on the closed crimson lace fans */}
+              <motion.div
+                initial={{ opacity: 1, scale: 1 }}
+                animate={
+                  fansOpened
+                    ? { opacity: 0, scale: 0.92 }
+                    : { opacity: 1, scale: 1 }
+                }
+                transition={{ duration: 0.45, ease: EASE_LUXURY }}
+                className="pointer-events-none absolute z-35 flex flex-col items-center justify-center text-center -translate-x-5 sm:-translate-x-7"
+              >
+                <p className="font-amoresa text-[3.375rem] sm:text-[4.125rem] md:text-[5rem] leading-[1.06] text-[#FAF8F4] drop-shadow-[0_3px_12px_rgba(20,2,5,0.7)]">
+                  Kim Anh
+                  <span className="block text-[2.125rem] sm:text-[2.625rem] my-1">&amp;</span>
+                  Đạt
+                </p>
+              </motion.div>
+            </div>
+
+            {/* Bottom Prompt (shown only while fans are closed) */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={fansOpened ? { opacity: 0 } : { opacity: 1 }}
+              transition={{ duration: 0.45, ease: EASE_LUXURY }}
+              className="pointer-events-none fixed bottom-4 sm:bottom-6 inset-x-0 z-40 text-center"
+            >
+              <span className="inline-block rounded-full bg-[#FAF8F4]/85 px-4 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#4C1720]/85 shadow-sm">
+                Chạm vào quạt để mở thiệp
+              </span>
             </motion.div>
           </div>
 
-          {/* Bride & Groom Names cleanly below the fan stage (never covered) */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={
-              fansOpened
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 14 }
-            }
-            transition={{ duration: 0.85, delay: 0.35, ease: EASE_LUXURY }}
-            className="relative z-20 mt-3 sm:mt-4 text-center"
-          >
-            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-[#6A2530]/75">
-              Cô Dâu &amp; Chú Rể
-            </p>
-            <h2 className="mt-1 font-script text-4xl sm:text-5xl md:text-6xl leading-[1.05] text-[#4C1720] font-normal">
-              Kim Anh &amp; Thành Đạt
-            </h2>
-            <p className="mt-1.5 text-[10px] sm:text-xs tracking-[0.24em] uppercase text-[#6A2530]/80">
-              24 · 12 · 2026
-            </p>
-          </motion.div>
+          {/* ========================================================== */}
+          {/* STAGE 3: Burgundy Heart Song Hy + Blasta Script + DateTime */}
+          {/* ========================================================== */}
+          <AnimatePresence>
+            {stage === "title" && (
+              <motion.div
+                key="stage-title"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: 0.7, ease: EASE_LUXURY },
+                }}
+                transition={{ duration: 0.95, ease: EASE_LUXURY }}
+                className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#5C1A22] px-6 text-[#FAF6EE]"
+              >
+                {/* Rich textured paper grain & soft radial vignette */}
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
+                  style={{ backgroundImage: GRAIN_BACKGROUND_IMAGE }}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 50% 48%, rgba(120, 36, 46, 0.25) 0%, rgba(56, 12, 18, 0.45) 100%)",
+                  }}
+                />
 
-          {/* Bottom Prompt */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: EASE_LUXURY }}
-            className="relative z-20 mt-4 sm:mt-5 text-center"
-          >
-            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#6A2530]/65">
-              {fansOpened
-                ? "Chạm để xem thiệp"
-                : "Chạm vào quạt để mở thiệp"}
-            </p>
-          </motion.div>
+                {/* Center Heart Song Hy + Staggered Blasta Script Names */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 1.0, delay: 0.15, ease: EASE_LUXURY }}
+                  className="relative z-10 flex items-center justify-center"
+                >
+                  <HeartSongHyEmblem />
+
+                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-visible">
+                    <p className="font-blasta text-[4.75rem] sm:text-[6.5rem] md:text-[8rem] lg:text-[9rem] leading-[0.9] text-[#FAF6EE] -translate-x-7 sm:-translate-x-12 md:-translate-x-16 -translate-y-2 sm:-translate-y-4 drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)] whitespace-nowrap">
+                      Kim anh
+                    </p>
+                    <div className="-mt-1 sm:-mt-2 flex items-baseline gap-3 sm:gap-5 translate-x-8 sm:translate-x-14 md:translate-x-18 whitespace-nowrap">
+                      <span className="font-blasta text-[2.25rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.25rem] leading-none text-[#FAF6EE]/95">
+                        and
+                      </span>
+                      <span className="font-blasta text-[4.75rem] sm:text-[6.5rem] md:text-[8rem] lg:text-[9rem] leading-[0.9] text-[#FAF6EE] drop-shadow-[0_2px_10px_rgba(28,4,8,0.35)]">
+                        Dat
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Ceremony Date & Time below */}
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.45, ease: EASE_LUXURY }}
+                  className="relative z-10 mt-6 sm:mt-8 text-center"
+                >
+                  <p className="text-xs sm:text-sm uppercase tracking-[0.34em] text-[#FAF6EE]/90">
+                    11:00 · 24 · 12 · 2026
+                  </p>
+                  <p className="mt-2 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#FAF6EE]/65">
+                    Thứ Năm · Vĩnh Phúc
+                  </p>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>
