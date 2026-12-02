@@ -84,10 +84,10 @@ function CollageFilmStrip({
 }) {
   return (
     <div className="relative aspect-[508/900] w-full">
-      {/* 3 clickable photos aligned behind the tilted roller.webp frame */}
+      {/* 3 clickable photos aligned to the exact -15.8deg windows of roller.webp */}
       <div
-        className="absolute inset-0 flex flex-col justify-between px-[16%] py-[9%] gap-[3%]"
-        style={{ transform: "rotate(-12.5deg) scale(0.92)" }}
+        className="absolute left-[30%] top-[12.5%] h-[75%] w-[40%] flex flex-col justify-between gap-[2.8%]"
+        style={{ transform: "rotate(-15.8deg)" }}
       >
         {FILMSTRIP_PHOTOS.map((photo) => (
           <div key={photo.src} className="relative flex-1 overflow-hidden bg-[#1B1212]">
@@ -120,15 +120,15 @@ function PostcardInvite() {
         aria-hidden="true"
         className="pointer-events-none h-full w-full object-contain drop-shadow-[0_16px_30px_rgba(12,2,4,0.52)] select-none"
       />
-      {/* Handwritten invitation text aligned to the tilted postcard lines */}
+      {/* Handwritten invitation text aligned to exact 17.3deg ruling lines of letter.webp */}
       <div
-        className="pointer-events-none absolute inset-0 flex flex-col justify-center px-[18%] pt-[6%]"
-        style={{ transform: "rotate(14deg)" }}
+        className="pointer-events-none absolute inset-0"
+        style={{ transform: "rotate(17.3deg)" }}
       >
-        <p className="font-script text-[22px] sm:text-[31px] leading-none text-[#781822] whitespace-nowrap -mt-[14%]">
+        <p className="font-dakota absolute left-[17%] top-[33%] text-[24px] sm:text-[34px] leading-none text-[#781822] whitespace-nowrap">
           You are invited!
         </p>
-        <p className="font-script text-[17px] sm:text-[23px] leading-none text-[#781822] text-right pr-[10%] mt-[18%]">
+        <p className="font-clodia absolute right-[20%] top-[53%] text-[18px] sm:text-[25px] leading-none text-[#781822] whitespace-nowrap">
           24.12.2026
         </p>
       </div>
@@ -186,7 +186,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
       {/* ================================================================= */}
       {/* PHASE 1: PHOTOBOOTH PRINTING -> PHASE 2: COLLAGE COMPOSITION       */}
       {/* ================================================================= */}
-      <div className="relative z-20 my-auto mx-auto flex w-full max-w-[420px] sm:max-w-[500px] aspect-[723/1024] items-center justify-center">
+      <div className="relative z-20 my-auto mx-auto flex w-full max-w-[460px] sm:max-w-[580px] lg:max-w-[640px] aspect-[723/1024] items-center justify-center">
         {/* Photobooth Housing (shown during printing, fades out smoothly when collage forms) */}
         <AnimatePresence>
           {opened && !isCollage && (
@@ -265,7 +265,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
         {/* =============================================================== */}
         {isCollage && (
           <div className="relative h-full w-full">
-            {/* 1. Top-Left Cream Textured Envelope (pre-tilted in asset) */}
+            {/* 1. Top-Left Cream Textured Envelope (tucked behind B&W frame) */}
             <motion.img
               src="/images/concept/cream-envelope.webp"
               alt=""
@@ -273,10 +273,10 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               initial={{ opacity: 0, scale: 0.95, y: -10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.95, delay: 0.25, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute left-[1%] top-[13%] z-10 w-[56%] select-none will-change-transform"
+              className="pointer-events-none absolute left-[-2%] top-[9%] z-10 w-[58%] select-none will-change-transform"
             />
 
-            {/* 2. Top-Right Ivory Lace Fan */}
+            {/* 2. Top-Right Ivory Lace Fan (tucked behind B&W frame) */}
             <motion.img
               src="/images/concept/ivory-lace-fan.webp"
               alt=""
@@ -284,7 +284,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               initial={{ opacity: 0, scale: 0.94, rotate: 4 }}
               animate={{ opacity: 1, scale: 1, rotate: 8 }}
               transition={{ duration: 0.95, delay: 0.32, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute right-[2%] top-[5%] z-10 w-[56%] select-none will-change-transform"
+              className="pointer-events-none absolute right-[1%] top-[5%] z-10 w-[57%] select-none will-change-transform"
             />
 
             {/* 3. Top-Center Dark Velvet Rose */}
@@ -295,7 +295,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               initial={{ opacity: 0, scale: 0.93, y: -8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.42, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute left-[19%] top-[2%] z-20 w-[33%] drop-shadow-[0_12px_20px_rgba(12,2,4,0.5)] select-none will-change-transform"
+              className="pointer-events-none absolute left-[19%] top-[4%] z-20 w-[35%] drop-shadow-[0_12px_20px_rgba(12,2,4,0.5)] select-none will-change-transform"
             />
 
             {/* 4. Center B&W Landscape Photo with Scalloped Lace Frame */}
@@ -304,11 +304,11 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.95, delay: 0.28, ease: EASE_LUXURY }}
               onClick={() => onPhotoClick("/images/concept/couple-bw.webp")}
-              className="absolute left-[13%] top-[20%] z-20 w-[74%] aspect-[1200/842] cursor-zoom-in group will-change-transform"
+              className="absolute left-[3%] top-[16%] z-20 w-[94%] aspect-[1200/842] cursor-zoom-in group will-change-transform"
             >
               <div
-                className="absolute inset-[13%] overflow-hidden bg-[#1B1212]"
-                style={{ transform: "rotate(-7.5deg)" }}
+                className="absolute left-[21.5%] top-[19.8%] h-[53%] w-[57%] overflow-hidden bg-[#1B1212]"
+                style={{ transform: "rotate(-7.7deg)" }}
               >
                 <img
                   src="/images/concept/couple-bw.webp"
@@ -324,32 +324,32 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               />
             </motion.div>
 
-            {/* 5. Dropped 3-Photo Film Strip (pre-tilted roller.webp) */}
+            {/* 5. Dropped 3-Photo Film Strip (larger & tucked under bottom-left of B&W frame) */}
             <motion.div
               initial={{ y: -70, x: 45, opacity: 0 }}
               animate={{ y: 0, x: 0, opacity: 1 }}
               transition={{ duration: 1.05, delay: 0.12, ease: EASE_LUXURY }}
-              className="absolute left-[6%] bottom-[7%] z-30 w-[32%] will-change-transform"
+              className="absolute left-[1%] bottom-[10%] z-30 w-[41%] will-change-transform"
             >
               <CollageFilmStrip onPhotoClick={onPhotoClick} />
             </motion.div>
 
-            {/* 6. Burgundy Wax Seal (K&Đ) bridging filmstrip & B&W photo */}
+            {/* 6. Burgundy Wax Seal (K&Đ) bridging filmstrip, B&W photo & postcard */}
             <motion.img
               src="/images/concept/wax-seal.webp"
               alt="K&Đ Wax Seal"
               initial={{ opacity: 0, scale: 0.88, rotate: -6 }}
               animate={{ opacity: 1, scale: 1, rotate: -6 }}
               transition={{ duration: 0.8, delay: 0.48, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute left-[28%] top-[53%] z-40 w-[14%] select-none will-change-transform"
+              className="pointer-events-none absolute left-[29%] top-[53%] z-40 w-[15%] select-none will-change-transform"
             />
 
-            {/* 7. Lower-Right Postcard ("You are invited! 24.12.2026") */}
+            {/* 7. Lower-Right Postcard ("You are invited! 24.12.2026") tucked beneath main photo */}
             <motion.div
               initial={{ opacity: 0, x: 14, y: 10 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 0.95, delay: 0.36, ease: EASE_LUXURY }}
-              className="absolute right-[2%] bottom-[11%] z-25 w-[59%] will-change-transform"
+              className="absolute right-[2%] bottom-[16%] z-10 w-[68%] will-change-transform"
             >
               <PostcardInvite />
             </motion.div>
@@ -359,10 +359,10 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               src="/images/concept/chinese-knot.webp"
               alt=""
               aria-hidden="true"
-              initial={{ opacity: 0, y: -10, rotate: -2 }}
-              animate={{ opacity: 1, y: 0, rotate: -2 }}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.52, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute right-[1%] top-[33%] z-40 w-[25%] drop-shadow-[0_12px_20px_rgba(12,2,4,0.5)] select-none will-change-transform"
+              className="pointer-events-none absolute right-[2%] top-[31%] z-40 w-[29%] select-none will-change-transform"
             />
 
             {/* 9. Bottom-Center Large Dark Velvet Rose */}
@@ -373,7 +373,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               initial={{ opacity: 0, scale: 0.94, y: 12, rotate: 4 }}
               animate={{ opacity: 1, scale: 1, y: 0, rotate: 4 }}
               transition={{ duration: 0.9, delay: 0.56, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute left-[30%] bottom-[0%] z-40 w-[56%] drop-shadow-[0_14px_22px_rgba(12,2,4,0.55)] select-none will-change-transform"
+              className="pointer-events-none absolute left-[26%] bottom-[6%] z-40 w-[60%] drop-shadow-[0_14px_22px_rgba(12,2,4,0.55)] select-none will-change-transform"
             />
 
             {/* 10. Bottom-Left Two White Swallows */}
@@ -384,7 +384,7 @@ export function PhotoboothHero({ opened, onPhotoClick }: PhotoboothHeroProps) {
               initial={{ opacity: 0, x: -14, y: 10 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 0.9, delay: 0.62, ease: EASE_LUXURY }}
-              className="pointer-events-none absolute left-[2%] bottom-[1%] z-40 w-[34%] select-none will-change-transform"
+              className="pointer-events-none absolute left-[0%] bottom-[5%] z-40 w-[36%] select-none will-change-transform"
             />
           </div>
         )}

@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  --font-serif: "Playfair Display";
+  --font-sans: "Be Vietnam Pro";
+  --font-script: "Pinyon Script";
+  --font-great-vibes: "Great Vibes";
+  --font-alex-brush: "Alex Brush";
+  --font-monsieur: "Monsieur La Doulaise";
   --ivory: #faf9f5;
   --ivory-soft: #f2f1eb;
   --forest: #1b3424;
@@ -53,6 +59,14 @@
 
 .font-blasta {
   font-family: "Blasta Script", var(--font-monsieur), var(--font-script), var(--font-alex-brush), cursive;
+}
+
+.font-dakota {
+  font-family: "fz_mrdakota", "FZ MrDakota", "Mr Dakota", var(--font-great-vibes), var(--font-script), cursive;
+}
+
+.font-clodia {
+  font-family: "svn-clodia", "SVN-Clodia", "Clodia", var(--font-script), cursive;
 }
 
 /* Custom subtle scrollbar */

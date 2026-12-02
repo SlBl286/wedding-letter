@@ -1,56 +1,8 @@
 import type { Metadata } from "next";
-import {
-  Alex_Brush,
-  Be_Vietnam_Pro,
-  Great_Vibes,
-  Monsieur_La_Doulaise,
-  Pinyon_Script,
-  Playfair_Display,
-} from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const beVietnam = Be_Vietnam_Pro({
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const pinyon = Pinyon_Script({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-script",
-  display: "swap",
-});
-
-const greatVibes = Great_Vibes({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400"],
-  variable: "--font-great-vibes",
-  display: "swap",
-});
-
-const alexBrush = Alex_Brush({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400"],
-  variable: "--font-alex-brush",
-  display: "swap",
-});
-
-const monsieur = Monsieur_La_Doulaise({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400"],
-  variable: "--font-monsieur",
-  display: "swap",
-});
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Alex+Brush&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -72,6 +24,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/og-preview.jpg",
+        width: 1024,
+        height: 747,
+        type: "image/jpeg",
         alt: "Kim Anh & Thành Đạt — Wedding Invitation",
       },
     ],
@@ -90,10 +45,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="vi"
-      className={`${playfair.variable} ${beVietnam.variable} ${pinyon.variable} ${greatVibes.variable} ${alexBrush.variable} ${monsieur.variable}`}
-    >
+    <html lang="vi">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+      </head>
       <body className="min-h-screen bg-[#FAF9F5] text-[#151815] antialiased">
         {children}
       </body>

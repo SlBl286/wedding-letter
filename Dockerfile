@@ -11,6 +11,8 @@ RUN bun install --frozen-lockfile
 
 # Copy source and build Next.js
 COPY . .
+ARG NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN ./node_modules/.bin/next build
 
