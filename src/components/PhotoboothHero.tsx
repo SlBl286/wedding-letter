@@ -125,7 +125,7 @@ function PostcardInvite() {
         className="pointer-events-none absolute inset-0"
         style={{ transform: "rotate(17.3deg)" }}
       >
-        <p className="font-dakota font-bold [-webkit-text-stroke:0.45px_#781822] absolute left-[17%] top-[36.5%] text-[24px] sm:text-[34px] leading-none text-[#781822] whitespace-nowrap">
+        <p className="font-dakota absolute left-[17%] top-[36.5%] text-[24px] sm:text-[34px] leading-none text-[#781822] whitespace-nowrap">
           You are invited!
         </p>
         <p className="font-clodia font-bold [-webkit-text-stroke:0.4px_#781822] absolute right-[20%] top-[55.5%] text-[18px] sm:text-[25px] leading-none text-[#781822] whitespace-nowrap">
