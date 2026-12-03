@@ -243,7 +243,10 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
         <PhotoboothHero opened={opened} onPhotoClick={setLightboxSrc} />
 
         {/* TWO FAMILIES INFORMATION */}
-        <FamilyInfoSection />
+        <FamilyInfoSection
+          salutation={invitation.salutation}
+          guestName={invitation.guest_name}
+        />
 
         {/* EAST ASIAN BURGUNDY CONCEPT BOARD GALLERY */}
         <section

@@ -118,7 +118,15 @@ function HeartMapPinIcon() {
   );
 }
 
-export function FamilyInfoSection() {
+interface FamilyInfoSectionProps {
+  salutation?: string;
+  guestName?: string;
+}
+
+export function FamilyInfoSection({
+  salutation = "Trân Trọng Kính Mời",
+  guestName,
+}: FamilyInfoSectionProps) {
   return (
     <section
       id="family-info"
@@ -134,8 +142,14 @@ export function FamilyInfoSection() {
           className="text-center mb-12 sm:mb-14"
         >
           <p className="font-serif-display text-sm sm:text-base uppercase tracking-[0.26em] text-[#F5EFE4]/90">
-            Trân Trọng Kính Mời
+            {salutation}
           </p>
+
+          {guestName && (
+            <p className="mt-2 font-serif-display italic text-2xl sm:text-3xl text-[#F7DFB8] tracking-[0.03em]">
+              {guestName}
+            </p>
+          )}
 
           <div className="mx-auto my-3.5 w-36 border-t border-dotted border-[#F5EFE4]/35" />
 
