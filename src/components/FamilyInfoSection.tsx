@@ -259,7 +259,7 @@ export function FamilyInfoSection({
                 </p>
               </div>
 
-              {/* Bottom Heart Map Pin Icon */}
+              {/* Bottom Map Button */}
               <div className="relative z-10 mt-6">
                 {ceremony.mapUrl ? (
                   <a
@@ -268,10 +268,28 @@ export function FamilyInfoSection({
                     rel="noopener noreferrer"
                     aria-label={`Xem bản đồ ${ceremony.venueTitle}`}
                     title="Mở Google Maps"
-                    className="group inline-flex flex-col items-center gap-1.5 text-[#781822] hover:text-[#5E1620] transition-transform duration-300 hover:scale-110"
+                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#9B1B27] px-6 py-3 text-[#FAF6EC] shadow-[0_8px_20px_-6px_rgba(120,24,34,0.55)] transition-all duration-300 hover:bg-[#781822] hover:scale-[1.03] active:scale-[0.98]"
                   >
-                    <HeartMapPinIcon />
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#781822]/75 group-hover:text-[#5E1620] transition-colors">
+                    <svg
+                      viewBox="0 0 36 44"
+                      fill="none"
+                      aria-hidden="true"
+                      className="h-5 w-4 shrink-0 text-[#FAF6EC]"
+                    >
+                      <path
+                        d="M18 2C9.716 2 3 8.716 3 17C3 27.5 18 41 18 41C18 41 33 27.5 33 17C33 8.716 26.284 2 18 2Z"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M18 23.2C18 23.2 12 19.3 12 15.1C12 13.1 13.5 11.7 15.2 11.7C16.4 11.7 17.4 12.4 18 13.3C18.6 12.4 19.6 11.7 20.8 11.7C22.5 11.7 24 13.1 24 15.1C24 19.3 18 23.2 18 23.2Z"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.16em]">
                       Xem bản đồ
                     </span>
                   </a>

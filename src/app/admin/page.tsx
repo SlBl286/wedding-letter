@@ -1,7 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy, ExternalLink, Lock, LogOut, Plus, Trash2 } from "lucide-react";
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  Lock,
+  LogOut,
+  MapPin,
+  Plus,
+  Smartphone,
+  Trash2,
+} from "lucide-react";
 
 interface Invitation {
   id: number;
@@ -28,6 +38,10 @@ interface Wish {
   id: number;
   name: string;
   message: string;
+  device?: string;
+  location?: string;
+  ip?: string;
+  user_agent?: string;
   created_at: string;
 }
 
@@ -519,6 +533,22 @@ export default function AdminPage() {
                     <p className="mt-1 text-[11px] text-[#696D66]">
                       {w.created_at}
                     </p>
+                    {(w.device || w.location || w.ip) && (
+                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#696D66]">
+                        {w.device && (
+                          <span className="inline-flex items-center gap-1">
+                            <Smartphone className="h-3 w-3 text-[#1B3424]/70" />
+                            {w.device}
+                          </span>
+                        )}
+                        {(w.location || w.ip) && (
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3 w-3 text-[#1B3424]/70" />
+                            {[w.location, w.ip].filter(Boolean).join(" · ")}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                   <button
                     type="button"

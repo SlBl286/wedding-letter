@@ -1,4 +1,9 @@
 import { NextResponse } from "next/server";
+import {
+  extractClientIp,
+  parseDeviceInfo,
+  resolveLocation,
+} from "@/lib/clientInfo";
 import { getDb, type WishRecord } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -42,12 +47,17 @@ export async function POST(req: Request) {
       );
     }
 
+    const userAgent = req.headers.get("user-agent") || "";
+    const ip = extractClientIp(req.headers);
+    const device = parseDeviceInfo(userAgent);
+    const location = await resolveLocation(req.headers, ip);
+
     const db = getDb();
     const wish = db
       .prepare(
-        "INSERT INTO wishes (name, message) VALUES (?, ?) RETURNING id, name, message, created_at"
+        "INSERT INTO wishes (name, message, device, location, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?) RETURNING id, name, message, created_at"
       )
-      .get(name, message) as WishRecord;
+      .get(name, message, device, location, ip, userAgent) as WishRecord;
 
     return NextResponse.json({ wish }, { status: 201 });
   } catch (error) {

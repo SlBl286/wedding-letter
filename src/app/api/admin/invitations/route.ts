@@ -35,7 +35,7 @@ export async function GET() {
 
     const wishes = db
       .prepare(
-        "SELECT id, name, message, created_at FROM wishes ORDER BY id DESC"
+        "SELECT id, name, message, device, location, ip, user_agent, created_at FROM wishes ORDER BY id DESC"
       )
       .all() as WishRecord[];
 

@@ -68,6 +68,10 @@ export function getDb(): SqliteDatabase {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
       message TEXT NOT NULL,
+      device TEXT DEFAULT '',
+      location TEXT DEFAULT '',
+      ip TEXT DEFAULT '',
+      user_agent TEXT DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
   `);
@@ -78,6 +82,16 @@ export function getDb(): SqliteDatabase {
   }>;
   if (!rsvpCols.some((c) => c.name === "invitation_code")) {
     db.exec("ALTER TABLE rsvps ADD COLUMN invitation_code TEXT DEFAULT ''");
+  }
+
+  // Migrate existing wishes table if tracking columns are missing
+  const wishCols = db.prepare("PRAGMA table_info(wishes)").all() as Array<{
+    name: string;
+  }>;
+  for (const col of ["device", "location", "ip", "user_agent"]) {
+    if (!wishCols.some((c) => c.name === col)) {
+      db.exec(`ALTER TABLE wishes ADD COLUMN ${col} TEXT DEFAULT ''`);
+    }
   }
 
   // Remove old seeded sample wishes if still present
@@ -117,5 +131,9 @@ export interface WishRecord {
   id: number;
   name: string;
   message: string;
+  device?: string;
+  location?: string;
+  ip?: string;
+  user_agent?: string;
   created_at: string;
 }
