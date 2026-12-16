@@ -25,6 +25,8 @@ declare global {
       Player: new (
         element: HTMLElement | string,
         options: {
+          width?: string | number;
+          height?: string | number;
           videoId: string;
           playerVars?: Record<string, string | number>;
           events?: {
@@ -58,6 +60,8 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
       if (ytPlayerRef.current) return;
 
       ytPlayerRef.current = new window.YT.Player(ytContainerRef.current, {
+        width: "1",
+        height: "1",
         videoId: YOUTUBE_VIDEO_ID,
         playerVars: {
           autoplay: 0,
@@ -171,7 +175,18 @@ export function WeddingPage({ invitation }: WeddingPageProps) {
       {/* Hidden YouTube Background Music Player (Golden Hour) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed -left-[9999px] -top-[9999px] h-1 w-1 opacity-0"
+        className="pointer-events-none fixed -left-[9999px] -top-[9999px] -z-10 h-px w-px overflow-hidden opacity-0"
+        style={{
+          position: "fixed",
+          left: "-9999px",
+          top: "-9999px",
+          width: "1px",
+          height: "1px",
+          overflow: "hidden",
+          opacity: 0,
+          zIndex: -1,
+          pointerEvents: "none",
+        }}
       >
         <div ref={ytContainerRef} />
       </div>
